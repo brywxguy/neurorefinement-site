@@ -26,9 +26,9 @@ export default function ChildrenPage() {
             <p className="text-xl text-brand-600 leading-relaxed mb-4">
               Every child&apos;s brain is wired to learn. Sometimes the path to that
               learning just needs a gentler, more creative approach. The Anat Baniel
-              Method&reg; NeuroMovement&reg; works with your child&apos;s brain — not
-              against their limitations — to unlock new possibilities for movement,
-              connection, and development.
+              Method&reg; NeuroMovement&reg; works with your child&apos;s brain, not against
+              their limitations, inviting gentle, playful exploration of movement and
+              connection at your child&apos;s own pace.
             </p>
             <p className="text-lg text-brand-500 leading-relaxed mb-8">
               These sessions are playful, gentle, and led entirely by what your child&apos;s

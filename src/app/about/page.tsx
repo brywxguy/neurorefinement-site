@@ -206,7 +206,7 @@ export default function AboutPage() {
               <p>
                 Anat&apos;s genius lies in translating neuroscience into practical, gentle
                 movement that the brain can actually use. Her work with children with special
-                needs and adults facing limitations has been featured in peer-reviewed research
+                needs and adults facing limitations has been discussed in peer-reviewed publications
                 (see the <Link href="/research">Research page</Link>) and has inspired
                 practitioners and families worldwide.
               </p>

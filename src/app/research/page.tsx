@@ -35,7 +35,7 @@ const coreResearch = [
     title: 'Determining Effectiveness of Anat Baniel Neuro-Motor Intervention on Stereotyped Behavior and Social Interactions in Children with Autism Spectrum Disorder',
     journal: 'Journal of Disability Studies',
     url: 'https://jdisabilstud.org/browse.php?a_id=2567',
-    summary: 'A 2023 study that looked at stereotyped behavior and social interactions in children with autism spectrum disorder following an ABM-based movement intervention.',
+    summary: 'A 2023 quasi-experimental study (30 children, Iran) that looked at stereotyped behavior and social interactions in children with autism spectrum disorder following an ABM-based movement intervention.',
   },
   {
     authors: 'Merzenich MM, Jenkins WM, Johnston P, Schreiner C, Miller SL, Tallal P',
@@ -83,7 +83,7 @@ const books = [
     author: 'Baniel A',
     year: 2009,
     title: 'Move Into Life: The Nine Essentials for Lifelong Vitality',
-    note: 'The foundational book on applying the Nine Essentials for adults seeking vitality, pain relief, and peak performance.',
+    note: 'The foundational book on applying the Nine Essentials for adults seeking vitality and peak performance.',
     amazonUrl: 'https://www.amazon.com/dp/0307395294?tag=neurorefineme-20',
   },
   {
@@ -147,12 +147,6 @@ const additionalResources = [
     description: '79+ peer-reviewed articles on the Feldenkrais Method in the National Library of Medicine.',
     icon: Microscope,
   },
-  {
-    title: 'Cerebral Palsy Guidance: ABM & NeuroMovement',
-    url: 'https://cerebralpalsyguidance.com/cerebral-palsy/treatment/anat-baniel-method-and-neuromovement/',
-    description: 'An overview of how ABM NeuroMovement approaches movement learning with children who have cerebral palsy.',
-    icon: Link2,
-  },
 ]
 
 /* ─────────────────── PAGE ─────────────────── */
@@ -191,9 +185,9 @@ export default function ResearchPage() {
               The Science Behind the Method
             </h1>
             <p className="text-xl text-brand-200 leading-relaxed mb-4">
-              NeuroRefinement is built on decades of peer-reviewed neuroplasticity research,
-              the innovations of the Anat Baniel Method, and the foundational work of
-              Moshé Feldenkrais. This page collects the science that informs everything we do.
+              Decades of peer-reviewed neuroplasticity research inform the principles of
+              NeuroRefinement&apos;s approach, alongside the innovations of the Anat Baniel Method
+              and the foundational work of Moshé Feldenkrais. This page collects that research.
             </p>
             <p className="text-brand-300 text-sm italic max-w-2xl">
               &ldquo;Scientists have defined the &lsquo;rules&rsquo; governing brain plasticity.

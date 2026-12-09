@@ -10,7 +10,7 @@ export const faqItems: Array<{ question: string; answer: string }> = [
   },
   {
     question: 'Is this like massage or physical therapy?',
-    answer: 'No — Functional Synthesis is a learning process, not a treatment. Instead of manipulating muscles or joints, I use gentle touch to communicate with your nervous system, helping your brain discover new movement options. It\'s a different approach from massage or PT: a gentle learning process for your brain and body, focused on ease, awareness and new options. Many people appreciate how gentle it feels.',
+    answer: 'No — Functional Synthesis is a learning process, not a treatment. Instead of manipulating muscles or joints, I use gentle touch to communicate with your nervous system, helping your brain discover new movement options. It\'s a different approach from massage or PT: a gentle learning process for your brain and body, focused on ease, awareness and new options.',
   },
   {
     question: 'How many sessions will I need?',
@@ -38,6 +38,6 @@ export const faqItems: Array<{ question: string; answer: string }> = [
   },
   {
     question: 'Do you work with children?',
-    answer: 'Absolutely. The Anat Baniel Method is widely recognized for its remarkable work with children with special needs — including cerebral palsy, autism spectrum, developmental delays, genetic conditions, and brain injuries. Children often respond beautifully because their brains have extraordinary plasticity. Sessions are gentle, playful, and a parent or guardian is always present. I offer both individual sessions and intensive packages for families traveling to Carlsbad.',
+    answer: 'Yes. Families come for many reasons. Some children have a diagnosis, and some don\'t. We start by noticing what your child can do and what they\'re curious about, and we build from there. Sessions are gentle and playful, and a parent or guardian is always present. I offer both individual sessions and intensive packages for families traveling to Carlsbad.',
   },
 ]
