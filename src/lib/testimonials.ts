@@ -48,4 +48,7 @@ export const testimonials: Testimonial[] = [
   },
 ]
 
+// Verified by Bryan: opens Google's "write a review" box for the NeuroRefinement listing.
+export const GOOGLE_LEAVE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJG9lC36VxUE8RWs6GdC9tPWA'
+
 export const resultsDisclaimer = 'Individual results vary. NeuroRefinement is educational wellness, not medical treatment.'

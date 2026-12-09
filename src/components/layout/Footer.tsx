@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { freeLesson, siteConfig } from '@/lib/config'
 import { localBusinessJsonLd } from '@/lib/structured-data'
 import { TRADEMARK_NOTICE } from '@/lib/legal'
+import { GOOGLE_LEAVE_REVIEW_URL } from '@/lib/testimonials'
 import { Logo } from '@/components/ui/Logo'
 import { SocialLinks } from './SocialLinks'
 
@@ -45,16 +46,14 @@ export function Footer() {
               >
                 Read our Google reviews
               </a>
-              {siteConfig.location.googleLeaveReview && (
-                <a
-                  href={siteConfig.location.googleLeaveReview}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-brand-300 hover:text-white transition-colors"
-                >
-                  Leave a review
-                </a>
-              )}
+              <a
+                href={GOOGLE_LEAVE_REVIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-brand-300 hover:text-white transition-colors"
+              >
+                Leave a Google review
+              </a>
             </div>
             <SocialLinks />
           </div>

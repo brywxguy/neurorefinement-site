@@ -1,7 +1,7 @@
 import { Star, ExternalLink } from 'lucide-react'
 import { Section, SectionHeader, Card } from '@/components/ui'
 import { siteConfig } from '@/lib/config'
-import { resultsDisclaimer, testimonials, type Testimonial } from '@/lib/testimonials'
+import { GOOGLE_LEAVE_REVIEW_URL, resultsDisclaimer, testimonials, type Testimonial } from '@/lib/testimonials'
 import { cn } from '@/lib/utils'
 
 function Stars({ rating }: { rating: number }) {
@@ -73,16 +73,27 @@ export function ReviewsSection({
           <ReviewCard key={t.name + t.quote.slice(0, 20)} {...t} />
         ))}
       </div>
-      <div className="mt-10 text-center space-y-3">
-        <a
-          href={siteConfig.location.googleReviews}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-medium text-ocean-600 hover:text-ocean-700 underline underline-offset-2"
-        >
-          Read our Google reviews <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
+      <div className="mt-10 text-center space-y-4">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href={siteConfig.location.googleReviews}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-medium text-ocean-600 hover:text-ocean-700 underline underline-offset-2"
+          >
+            Read our Google reviews <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href={GOOGLE_LEAVE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-brand-500 px-5 py-2 text-sm font-medium text-brand-600 hover:bg-brand-50 transition-colors"
+          >
+            <Star className="w-4 h-4" aria-hidden="true" /> Leave a Google review
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
         <p className="text-sm text-brand-600">{resultsDisclaimer}</p>
       </div>
     </Section>

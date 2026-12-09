@@ -38,8 +38,6 @@ export const siteConfig = {
     travelCompact: 'Travel available for an added fee.',
     googleBusinessProfile: 'https://maps.app.goo.gl/cvy9Wac52uqBgxca8',
     googleReviews: 'https://www.google.com/maps/place/NeuroRefinement/data=!4m2!3m1!1s0x4f5071a5df42d91b:0x603d6d2f7486ce5a',
-    // TODO(Bryan): paste the "Ask for reviews" link from Google Business Profile to show a "Leave a review" link.
-    googleLeaveReview: '',
   },
   hours: {
     days: 'Monday–Friday',
