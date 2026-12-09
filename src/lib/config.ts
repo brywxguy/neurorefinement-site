@@ -28,6 +28,8 @@ export const siteConfig = {
     studio: 'Home studio in Carlsbad, CA 92008, near Tamarack and El Camino Real.',
     addressNote: 'Exact address provided after booking.',
     short: 'In person in Carlsbad; exact address after booking.',
+    // 1:1 lessons are in person only; intro calls and group classes run on Zoom.
+    heroLine: 'In person in Carlsbad, serving San Diego and North County; exact address after booking. Intro calls and group classes also on Zoom.',
     formats: 'Lessons are in person at the home studio. The Free Intro Call is on Zoom.',
     groupClasses: 'Group TML classes meet on Zoom or at locations announced in advance.',
     travel: 'Travel to clients is available at Bryan’s discretion for an additional fee.',

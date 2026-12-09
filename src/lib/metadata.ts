@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/config'
 export const DEFAULT_TITLE = `${siteConfig.name} — ${siteConfig.tagline}`
 
 // "Feldenkrais" stays descriptive (based on the work of…), never a label for Bryan's services.
-export const HOME_TITLE = `Anat Baniel Method Lessons in Carlsbad, Based on the Work of Moshe Feldenkrais | ${siteConfig.name}`
+export const HOME_TITLE = `Anat Baniel Method NeuroMovement Lessons in Carlsbad, San Diego & North County | ${siteConfig.name}`
 
 type PageMeta = { title?: string; description?: string; absoluteTitle?: string } & Omit<
   Metadata,

@@ -4,7 +4,7 @@ import { Button, Section, SectionHeader, Card } from '@/components/ui'
 import { siteConfig, pricing, booking, otherLessonsNote, freeLesson } from '@/lib/config'
 import { VisitStrip } from '@/components/booking/VisitStrip'
 import { ReviewsSection } from '@/components/reviews/Reviews'
-import { ArrowRight, Play, Brain, Heart, MapPin, Users, Waves, Target, Sun, Baby, Phone } from 'lucide-react'
+import { ArrowRight, Play, Brain, Heart, Sparkles, Users, Waves, Target, Sun, Baby, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import { HOME_TITLE, pageMetadata } from '@/lib/metadata'
 
@@ -21,18 +21,20 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-100 text-brand-700 text-sm font-medium rounded-full mb-6">
-              <MapPin className="w-4 h-4" aria-hidden="true" />
-              Carlsbad &middot; San Diego North County
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
+              Neuroplasticity-based movement learning
             </span>
             <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-brand-900 mb-6 leading-tight">
               Refine Movement.
               <br />
               <span className="text-brand-500">Revitalize Life.</span>
             </h1>
-            <p className="text-xl md:text-2xl text-brand-600 leading-relaxed mb-10 max-w-2xl">
-              Gentle, hands-on movement lessons in Carlsbad, serving San Diego&apos;s North
-              County. Based on the work of Moshe Feldenkrais and the Anat Baniel
-              Method&reg; NeuroMovement&reg;.
+            <p className="text-xl md:text-2xl text-brand-600 leading-relaxed mb-4 max-w-2xl">
+              Gentle, science-informed ABM NeuroMovement lessons that help your brain
+              find new options for ease, function, and vitality.
+            </p>
+            <p className="mb-10 text-lg text-brand-600 max-w-2xl">
+              Based on the work of Moshe Feldenkrais and the Anat Baniel Method&reg; NeuroMovement&reg;.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button href="/start-here" size="lg">
@@ -64,7 +66,7 @@ export default function HomePage() {
                     Read client reviews
                   </a>
                 </p>
-                <p className="text-brand-600">{siteConfig.location.short}</p>
+                <p className="text-brand-600">{siteConfig.location.heroLine}</p>
               </div>
             </div>
           </div>
@@ -239,9 +241,9 @@ export default function HomePage() {
             },
             {
               icon: <Play className="w-6 h-6" />,
-              title: 'Voice-Guided Lessons',
-              subtitle: `Start with the ${freeLesson.label}, ${freeLesson.title}`,
-              description: 'A gentle guided audio lesson you can do at home, free with your email. More themed lessons are in production.',
+              title: 'Audio Lesson Library',
+              subtitle: 'Voice-guided movement lessons',
+              description: `Start with the ${freeLesson.label}, ${freeLesson.title}: a gentle guided audio lesson you can do at home, free with your email. More themed lessons are in production.`,
               price: 'Free lesson available now',
               href: '/lessons',
             },

@@ -38,6 +38,7 @@ export function localBusinessJsonLd() {
     ],
     areaServed: [
       { '@type': 'City', name: 'Carlsbad' },
+      { '@type': 'City', name: 'San Diego' },
       { '@type': 'AdministrativeArea', name: 'North County San Diego' },
       { '@type': 'AdministrativeArea', name: 'San Diego County' },
     ],
