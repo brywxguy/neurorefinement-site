@@ -133,7 +133,7 @@ export default function HomePage() {
             {
               icon: <Sun className="w-7 h-7" />,
               title: 'Older Adults',
-              description: 'Explore balance, steadiness, and easier everyday movement. Gentle lessons that respect where you are today.',
+              description: 'Explore balance and steadiness, and move with more ease and vitality. Gentle lessons that respect where you are today.',
               href: '/start-here',
             },
             {
@@ -144,14 +144,14 @@ export default function HomePage() {
             },
             {
               icon: <Heart className="w-7 h-7" />,
-              title: 'Living with Discomfort',
-              description: 'Persistent aches or nerve discomfort? Gentle lessons that explore easier ways to move, without forcing.',
+              title: 'Living with Chronic Discomfort & Nerve Sensitivity',
+              description: 'Including Thoracic Outlet Syndrome. A gentle, neuroplasticity-based way to explore ease instead of forcing through discomfort.',
               href: '/start-here',
             },
             {
               icon: <Baby className="w-7 h-7" />,
-              title: 'Children with Special Needs',
-              description: 'Gentle, playful one-on-one lessons for children, with a parent or guardian always present.',
+              title: 'Children & Families',
+              description: 'Gentle, playful brain-based movement for children with special needs, always with a parent or guardian present.',
               href: '/children',
             },
           ].map((segment) => (
@@ -225,7 +225,7 @@ export default function HomePage() {
               icon: <Brain className="w-6 h-6" />,
               title: 'Functional Synthesis',
               subtitle: pricing.abm.session.label,
-              description: 'Gentle, precise movement lessons guided by touch, at the Carlsbad home studio. Your brain explores new patterns for more ease and coordination.',
+              description: 'Gentle, precise movement lessons guided by touch. Your brain learns new patterns for easier coordination, more comfort, and expanded possibilities.',
               price: `$${pricing.abm.session.price} · about ${pricing.abm.session.duration} min`,
               href: '/functional-synthesis',
             },

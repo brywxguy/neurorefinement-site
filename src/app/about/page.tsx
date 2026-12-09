@@ -205,9 +205,10 @@ export default function AboutPage() {
               </p>
               <p>
                 Anat&apos;s genius lies in translating neuroscience into practical, gentle
-                movement that the brain can actually use. She has written about her work with
-                children with special needs and with adults in her books and in published
-                papers, collected on the <Link href="/research">Research page</Link>.
+                movement that the brain can actually use. Her work with children with special
+                needs and adults facing limitations has been featured in peer-reviewed research
+                (see the <Link href="/research">Research page</Link>) and has inspired
+                practitioners and families worldwide.
               </p>
               <p>
                 Training with Anat wasn&apos;t just education — it was transformation. It
@@ -226,7 +227,9 @@ export default function AboutPage() {
               <p>
                 I completed the Anat Baniel Method Professional Training Program (540 hours)
                 on May 8, 2011, and received my certification alongside fellow practitioners
-                who share a commitment to this brain-based approach.
+                who share a commitment to this brain-based approach. The training included
+                hundreds of hours of hands-on practice, anatomy study, and supervised practice
+                sessions with both children and adults.
               </p>
               <p>
                 I continue to deepen my practice through ongoing education, mentorship,

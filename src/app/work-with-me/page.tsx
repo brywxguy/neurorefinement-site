@@ -48,7 +48,7 @@ export default function WorkWithMePage() {
               <p className="text-brand-600 leading-relaxed mb-4">
                 Gentle, hands-on sessions that work with your brain&apos;s neuroplasticity. The most
                 direct path to discovering new movement options for easier movement, better balance
-                and coordination, and less pain and discomfort.
+                and coordination, and more ease and comfort.
               </p>
               <p className="text-sm text-brand-500">
                 {pricing.abm.newClientLesson.shortLabel}: {pricing.abm.newClientLesson.duration} min, ${pricing.abm.newClientLesson.price} &middot;{' '}

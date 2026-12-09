@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/children', {
   title: 'Children & Special Needs — ABM NeuroMovement for Kids',
-  description: 'Gentle, brain-based movement sessions for children with special needs. Supporting development in cerebral palsy, autism, developmental delays, and more. Carlsbad, CA.',
+  description: 'Gentle, playful, brain-based movement sessions for children with special needs and their families. Carlsbad, CA.',
 })
 
 export default function ChildrenPage() {
@@ -63,14 +63,14 @@ export default function ChildrenPage() {
         <SectionHeader
           eyebrow="Who We Help"
           title="Children Facing a Wide Range of Challenges"
-          description="The Anat Baniel Method has helped children with many different conditions discover new developmental breakthroughs. Every child's journey is unique."
+          description="The Anat Baniel Method invites children with all kinds of needs to explore movement with curiosity. Every child's journey is unique."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
               icon: <Brain className="w-6 h-6" />,
               title: 'Cerebral Palsy',
-              description: 'Helping the brain find new pathways around damaged areas, improving motor control, coordination, and functional independence.',
+              description: 'Gentle, playful exploration that invites the brain to discover new ways of moving, at your child\'s own pace.',
             },
             {
               icon: <Sparkles className="w-6 h-6" />,
@@ -80,7 +80,7 @@ export default function ChildrenPage() {
             {
               icon: <Heart className="w-6 h-6" />,
               title: 'Developmental Delays',
-              description: 'Whether your child is late to roll, sit, crawl, or walk — these sessions help the brain organize the building blocks of movement in the right sequence.',
+              description: 'Whether your child is late to roll, sit, crawl, or walk, we explore the building blocks of movement gently, following your child\'s own rhythm and curiosity.',
             },
             {
               icon: <Brain className="w-6 h-6" />,
@@ -90,7 +90,7 @@ export default function ChildrenPage() {
             {
               icon: <Sparkles className="w-6 h-6" />,
               title: 'Brain Injury & Stroke',
-              description: 'After a brain injury, the brain needs new information — not repetitive drilling. Gentle variation helps the nervous system reorganize and recover.',
+              description: 'After a brain injury, gentle variety and curiosity can be a kinder way to learn than repetitive drilling. We follow what your child\'s nervous system is ready for.',
             },
             {
               icon: <Heart className="w-6 h-6" />,

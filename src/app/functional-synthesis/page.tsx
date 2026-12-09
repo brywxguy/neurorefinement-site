@@ -13,7 +13,7 @@ import { ReviewsSection } from '@/components/reviews/Reviews'
 export const metadata: Metadata = pageMetadata('/functional-synthesis', {
   title: 'Functional Synthesis Lessons (1:1) | Anat Baniel Method NeuroMovement',
   description:
-    'Gentle, hands-on Functional Synthesis lessons (1:1) that help your brain learn new options. Improve function, reduce pain, and discover new movement possibilities.',
+    'Gentle, hands-on Functional Synthesis lessons (1:1) that help your brain learn new options for ease, comfort and movement.',
 })
 
 const studioLocation = (
@@ -88,18 +88,19 @@ export default function FunctionalSynthesisPage() {
             <h3 className="font-display text-xl text-brand-800">Benefits people report</h3>
             <div className="space-y-4">
               {[
-                'Reduced pain and tension (especially chronic or unexplained)',
+                'More ease and comfort in the body (even with long-standing tension)',
                 'Better posture and easier breathing',
                 'Improved balance and coordination',
                 'Greater range of motion without forcing',
                 'Feeling "taller," lighter, or more connected',
-                'Better sleep and reduced stress',
+                'A calmer, more settled feeling; some people sleep more easily',
               ].map((item, i) => (
                 <div key={i} className="flex gap-3">
                   <CheckCircle className="w-5 h-5 text-ocean-500 shrink-0 mt-0.5" />
                   <span className="text-brand-700">{item}</span>
                 </div>
               ))}
+              <p className="text-sm text-brand-600 italic">Individual experiences vary.</p>
             </div>
           </div>
         </div>
@@ -139,31 +140,17 @@ export default function FunctionalSynthesisPage() {
                 helping their nervous system discover new pathways for learning and movement.
               </p>
               <p>
-                Through gentle, playful touch and movement, children often achieve milestones
-                that traditional therapies alone haven&apos;t unlocked. The approach is
+                Through gentle, playful touch and movement, we give your child&apos;s brain room
+                to explore and discover new possibilities, alongside the care they already
+                receive. The approach is
                 non-invasive, pain-free, and works <em>with</em> your child&apos;s natural
                 curiosity and brain plasticity.
               </p>
-              <p className="font-medium text-brand-800">
-                Sessions can support children with:
+              <p>
+                Families come for many reasons. Some children have a diagnosis such as cerebral
+                palsy or autism, and some don&apos;t. We start by noticing what your child can do
+                and what they&apos;re curious about, and we build from there.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {[
-                  'Cerebral palsy',
-                  'Autism spectrum',
-                  'Developmental delays',
-                  'Genetic conditions',
-                  'Traumatic brain injury',
-                  'Seizure disorders',
-                  'Sensory processing challenges',
-                  'Undiagnosed movement difficulties',
-                ].map((condition) => (
-                  <div key={condition} className="flex gap-2 items-center">
-                    <CheckCircle className="w-4 h-4 text-ocean-500 shrink-0" />
-                    <span className="text-sm text-brand-600">{condition}</span>
-                  </div>
-                ))}
-              </div>
               <p className="text-sm text-brand-500 italic mt-4">
                 A parent or guardian must be present during all children&apos;s sessions.
                 NeuroRefinement is educational wellness, not medical treatment. Please
