@@ -187,6 +187,27 @@ export const pricing = {
   },
 } as const
 
+// Scheduled group class series shown on /classes. Never put Zoom join links or passcodes here:
+// Bryan sends them privately to registrants.
+export const classSeries = [
+  {
+    id: 'seated-ease-2027-01',
+    title: 'Seated Ease',
+    subtitle: '6-week NeuroMovement® series, live on Zoom',
+    format: 'Live on Zoom',
+    day: 'Tuesdays',
+    time: '10:00–11:00 AM Pacific (1:00–2:00 PM Eastern)',
+    dates: ['Jan 19', 'Jan 26', 'Feb 2', 'Feb 9', 'Feb 16', 'Feb 23'],
+    year: 2027,
+    sessions: 6,
+    price: 150,
+    priceNote: 'for all 6 sessions',
+    enrollmentNote: 'No minimum enrollment.',
+    description:
+      'Gentle movement lessons done sitting in a chair, based on the work of Moshe Feldenkrais. Small, slow movements and simple attention to how you move, at your own pace. Suitable for most people; all you need is a chair and a Zoom connection.',
+  },
+] as const
+
 const { intensive } = pricing.abm
 export const intensiveSummary = `${intensive.lessons} Functional Synthesis lessons (${intensive.schedule}), plus ${intensive.homeworkMonths} month of access to all TML audio lessons as homework.`
 

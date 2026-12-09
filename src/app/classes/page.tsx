@@ -1,15 +1,17 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button, Section, SectionHeader, Card, PriceTag, FAQ } from '@/components/ui'
-import { ArrowRight, Calendar, Users, MapPin, Clock, CheckCircle } from 'lucide-react'
-import { pricing, siteConfig } from '@/lib/config'
+import { ArrowRight, Calendar, Users, MapPin, Clock, CheckCircle, Video } from 'lucide-react'
+import { classSeries, pricing, siteConfig } from '@/lib/config'
 import { pageMetadata } from '@/lib/metadata'
 import { InterestForm } from '@/components/forms/InterestForm'
 
 export const metadata: Metadata = pageMetadata('/classes', {
   title: 'TML — Transformational Movement Lessons (Individual or Group)',
-  description: 'Individual or group Transformational Movement Lessons in Carlsbad, CA, plus voice-guided lessons. Increase awareness, reduce effort, and discover new options.',
+  description: 'Individual or group Transformational Movement Lessons from Carlsbad, CA, including Seated Ease, a 6-week live Zoom series starting January 19, 2027.',
 })
+
+const seriesDateRange = (s: (typeof classSeries)[number]) => `${s.dates[0]}–${s.dates[s.dates.length - 1]}, ${s.year}`
 
 export default function ClassesPage() {
   return (
@@ -31,9 +33,16 @@ export default function ClassesPage() {
             Bryan offers individual TML lessons by request, group TML lessons, and voice-guided
             lessons you can do at home.
           </p>
-          <Button href="#notify" size="lg">
-            Get Notified When Classes Open <ArrowRight className="ml-2 w-5 h-5" />
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4">
+            {classSeries.map((s) => (
+              <Button key={s.id} href={`#${s.id}`} size="lg">
+                Register for {s.title} <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            ))}
+            <Button href="#notify" variant="outline" size="lg">
+              Get Notified About Future Classes
+            </Button>
+          </div>
         </div>
       </Section>
 
@@ -94,20 +103,72 @@ export default function ClassesPage() {
         </div>
       </Section>
 
-      {/* Schedule: none posted yet, so offer a notify signup */}
+      {/* Schedule: scheduled series (from config), then a notify signup for future classes */}
       <Section id="schedule">
         <SectionHeader
           eyebrow="Schedule"
           title="Upcoming Classes"
-          description="No group classes are scheduled right now. Leave your email and Bryan will let you know when the next class is posted."
+          description="Register below and Bryan will confirm your spot by email. Zoom details are sent privately to registrants."
         />
-        <p className="text-center text-brand-600 leading-relaxed mb-8 max-w-2xl mx-auto">
-          {siteConfig.location.groupClasses} {siteConfig.payment.note}
-        </p>
-        <div id="notify" className="max-w-xl mx-auto bg-white rounded-2xl border border-brand-100/50 p-6 md:p-8 scroll-mt-24">
+        <div className="space-y-10 max-w-5xl mx-auto">
+          {classSeries.map((s) => (
+            <article
+              key={s.id}
+              id={s.id}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-8 bg-white rounded-2xl border border-brand-100/50 p-6 md:p-8 scroll-mt-24"
+            >
+              <div>
+                <span className="inline-block text-xs font-medium bg-brand-500 text-white px-3 py-1 rounded-full mb-4">
+                  Starts {s.dates[0]}, {s.year}
+                </span>
+                <h3 className="font-display text-3xl text-brand-900 mb-1">{s.title}</h3>
+                <p className="text-brand-600 mb-4">{s.subtitle}</p>
+                <p className="text-brand-700 leading-relaxed mb-6">{s.description}</p>
+                <dl className="space-y-3 text-sm text-brand-700">
+                  <div className="flex gap-3">
+                    <dt className="sr-only">When</dt>
+                    <Clock className="w-5 h-5 text-brand-500 shrink-0" aria-hidden="true" />
+                    <dd>{s.day}, {s.time}</dd>
+                  </div>
+                  <div className="flex gap-3">
+                    <dt className="sr-only">Dates</dt>
+                    <Calendar className="w-5 h-5 text-brand-500 shrink-0" aria-hidden="true" />
+                    <dd>{s.dates.join(', ')}, {s.year} ({s.sessions} sessions)</dd>
+                  </div>
+                  <div className="flex gap-3">
+                    <dt className="sr-only">Where</dt>
+                    <Video className="w-5 h-5 text-brand-500 shrink-0" aria-hidden="true" />
+                    <dd>{s.format}. The Zoom link is emailed privately after you register.</dd>
+                  </div>
+                  <div className="flex gap-3">
+                    <dt className="sr-only">Price</dt>
+                    <CheckCircle className="w-5 h-5 text-brand-500 shrink-0" aria-hidden="true" />
+                    <dd>
+                      <strong className="text-brand-900">${s.price}</strong> {s.priceNote}. {s.enrollmentNote}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <div className="lg:border-l lg:border-brand-100 lg:pl-8">
+                <h4 className="font-display text-xl text-brand-900 mb-4">Register for {s.title}</h4>
+                <InterestForm
+                  topic={`${s.title} registration (${s.day}, ${seriesDateRange(s)})`}
+                  sourcePage="/classes"
+                  submitLabel={`Request a Spot in ${s.title}`}
+                  successTitle="Request received"
+                  message={`Registration request: ${s.title}, ${s.day} ${s.time}, ${seriesDateRange(s)}. $${s.price} ${s.priceNote}.`}
+                  successMessage="Thanks! Bryan will email you to confirm your spot and send the Zoom details privately."
+                  footnote="Your spot is confirmed by email from Bryan."
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+        <div id="notify" className="max-w-xl mx-auto mt-12 bg-white rounded-2xl border border-brand-100/50 p-6 md:p-8 scroll-mt-24">
           <div className="text-center mb-6">
             <Calendar className="w-10 h-10 text-brand-500 mx-auto mb-3" aria-hidden="true" />
-            <h3 className="font-display text-xl text-brand-900">Get notified when classes open</h3>
+            <h3 className="font-display text-xl text-brand-900">Get notified about future classes</h3>
+            <p className="text-sm text-brand-600 mt-2">{siteConfig.location.groupClasses}</p>
           </div>
           <InterestForm topic="Group TML class schedule" sourcePage="/classes" submitLabel="Notify Me About Classes" />
           <p className="text-sm text-brand-600 text-center mt-6">

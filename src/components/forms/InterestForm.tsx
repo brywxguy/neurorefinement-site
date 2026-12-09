@@ -14,18 +14,30 @@ interface InterestFormProps {
   sourcePage: string
   submitLabel?: string
   successTitle?: string
+  /** Overrides the default "let me know when it opens" message saved with the inquiry. */
+  message?: string
+  successMessage?: string
+  footnote?: string
 }
 
 /**
  * Waitlist / "get notified" signup. Saved through the existing inquiries flow as a contact
  * inquiry (no new table, no payments), so it shows up in /admin/inquiries and the notification email.
  */
-export function InterestForm({ topic, sourcePage, submitLabel = 'Notify Me', successTitle = 'You’re on the list' }: InterestFormProps) {
+export function InterestForm({
+  topic,
+  sourcePage,
+  submitLabel = 'Notify Me',
+  successTitle = 'You’re on the list',
+  message,
+  successMessage = 'Thanks! Bryan will email you when it opens.',
+  footnote = 'No payment and no commitment. This just tells Bryan you’re interested.',
+}: InterestFormProps) {
   const uid = useId()
   const [state, setState] = useState<'idle' | 'submitting' | 'sent'>('idle')
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
-  const baseMessage = `Interest signup: ${topic}. Please let me know when it opens.`
+  const baseMessage = message ?? `Interest signup: ${topic}. Please let me know when it opens.`
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -59,7 +71,7 @@ export function InterestForm({ topic, sourcePage, submitLabel = 'Notify Me', suc
         </div>
         <p className="font-display text-xl text-brand-900 mb-2">{successTitle}</p>
         <p className="text-brand-600">
-          Thanks! Bryan will email you when it opens. Questions? Call{' '}
+          {successMessage} Questions? Call{' '}
           <a href={`tel:${siteConfig.contact.phoneE164}`} className="text-ocean-600 hover:text-ocean-700">
             {siteConfig.contact.phone}
           </a>
@@ -93,7 +105,7 @@ export function InterestForm({ topic, sourcePage, submitLabel = 'Notify Me', suc
       <Button type="submit" className="w-full" disabled={state === 'submitting'}>
         {state === 'submitting' ? 'Sending…' : submitLabel}
       </Button>
-      <p className="text-xs text-brand-600 text-center">No payment and no commitment. This just tells Bryan you&apos;re interested.</p>
+      <p className="text-xs text-brand-600 text-center">{footnote}</p>
     </form>
   )
 }
