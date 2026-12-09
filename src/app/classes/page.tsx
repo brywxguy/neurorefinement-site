@@ -23,7 +23,7 @@ export default function ClassesPage() {
             Transformational Movement Lessons
           </h1>
           <p className="text-xl text-brand-600 leading-relaxed mb-4">
-            Guided explorations inspired by Awareness Through Movement&reg; principles.
+            Guided movement explorations based on the work of Moshe Feldenkrais.
             Increase awareness, reduce unnecessary effort, and expand your movement options
             — one-on-one or in a supportive small group.
           </p>

@@ -153,8 +153,8 @@ export default function AboutPage() {
               discover new options it didn&apos;t know it had.
             </p>
             <p>
-              <strong>Feldenkrais-inspired Awareness Through Movement</strong> principles guide
-              our Transformational Movement Lessons (TML), individual and group — helping you
+              <strong>Transformational Movement Lessons (TML)</strong>, individual and group, are
+              based on the work of Moshe Feldenkrais — helping you
               reduce unnecessary effort, expand your movement vocabulary, and find more ease in
               everything you do. Voice-guided lessons let you continue at home.
             </p>
