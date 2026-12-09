@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { freeLesson, siteConfig } from '@/lib/config'
 import { localBusinessJsonLd } from '@/lib/structured-data'
+import { TRADEMARK_NOTICE } from '@/lib/legal'
 import { Logo } from '@/components/ui/Logo'
 import { SocialLinks } from './SocialLinks'
 
@@ -116,6 +117,9 @@ export function Footer() {
             <Link href="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link>
           </div>
         </div>
+        <p className="mt-6 text-xs text-brand-300 leading-relaxed text-center md:text-left">
+          {TRADEMARK_NOTICE} {siteConfig.name} provides educational wellness services, not medical treatment.
+        </p>
       </div>
 
       <script

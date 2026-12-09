@@ -58,6 +58,10 @@
     @apply list-disc list-inside space-y-2 mb-5 text-brand-800/80;
   }
 
+  .prose-nr ol {
+    @apply list-decimal pl-6 space-y-2 mb-5 text-brand-800/80;
+  }
+
   .prose-nr blockquote {
     @apply border-l-4 border-brand-300 pl-6 italic text-brand-700 my-8;
   }
