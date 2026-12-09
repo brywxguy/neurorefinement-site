@@ -41,7 +41,7 @@ export function localBusinessJsonLd() {
       { '@type': 'AdministrativeArea', name: 'North County San Diego' },
       { '@type': 'AdministrativeArea', name: 'San Diego County' },
     ],
-    knowsAbout: ['Anat Baniel Method NeuroMovement', 'Feldenkrais Method', 'Functional Synthesis', 'Movement learning'],
+    knowsAbout: ['Anat Baniel Method NeuroMovement', 'Work of Moshe Feldenkrais', 'Functional Synthesis', 'Movement learning'],
     priceRange: '$$',
     founder: {
       '@type': 'Person',
