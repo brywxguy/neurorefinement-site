@@ -5,8 +5,8 @@ import { booking, intensiveSummary, pricing, siteConfig } from '@/lib/config'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/bundles', {
-  title: 'Bundles & Packs',
-  description: `Functional Synthesis lesson packs (1:1) and the ${pricing.abm.intensive.label}: ${intensiveSummary}`,
+  title: 'Lesson Packs & Intensives — Functional Synthesis (1:1)',
+  description: `Functional Synthesis lesson packs (1:1) and the ${pricing.abm.intensive.label}, in person at the Carlsbad, CA home studio.`,
 })
 
 export default function BundlesPage() {

@@ -5,7 +5,7 @@ import { faqItems } from '@/lib/faq'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/faq', {
-  title: 'FAQ',
+  title: 'FAQ — Functional Synthesis Lessons in Carlsbad, CA',
   description: 'Answers about Functional Synthesis lessons, location, scheduling, payment, and working with children.',
 })
 

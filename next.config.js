@@ -5,6 +5,18 @@ const nextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
   },
+  // Permanent (308) apex -> www. Only takes effect if the Vercel domain setting lets apex
+  // requests reach the app; today Vercel answers them first with a 307 (see PR notes).
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'neurorefinement.com' }],
+        destination: 'https://www.neurorefinement.com/:path*',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       {

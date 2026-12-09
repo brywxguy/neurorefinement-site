@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/lessons/free-intro-reset', {
   title: `${freeLesson.label}: ${freeLesson.title}`,
-  description: 'A free, gentle guided movement lesson you can do at home. No equipment needed.',
+  description: 'The Reset: a free, gentle voice-guided movement lesson from NeuroRefinement in Carlsbad, CA. Free with your email. No equipment needed, just a comfortable place to lie down.',
 })
 
 export default function FreeLessonPage() {
