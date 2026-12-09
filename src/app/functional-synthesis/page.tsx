@@ -8,6 +8,7 @@ import { BookingOptions } from '@/components/booking/BookingOptions'
 import { VisitDetails } from '@/components/booking/VisitDetails'
 import { pageMetadata } from '@/lib/metadata'
 import { faqItems } from '@/lib/faq'
+import { ReviewsSection } from '@/components/reviews/Reviews'
 
 export const metadata: Metadata = pageMetadata('/functional-synthesis', {
   title: 'Functional Synthesis Lessons (1:1) | Anat Baniel Method NeuroMovement',
@@ -50,6 +51,12 @@ export default function FunctionalSynthesisPage() {
               Not Sure? Start Here
             </Button>
           </div>
+          <p className="mt-4 text-sm text-brand-600">
+            {booking.events.freeCall.label}: {booking.events.freeCall.duration} min on {booking.events.freeCall.format}, no cost.
+            First visit: {pricing.abm.newClientLesson.label}, {pricing.abm.newClientLesson.duration} min, ${pricing.abm.newClientLesson.price}.
+            After that: {pricing.abm.session.label}, about {pricing.abm.session.duration} min, ${pricing.abm.session.price}.{' '}
+            <a href="#pricing" className="text-ocean-600 hover:text-ocean-700 underline underline-offset-2">All options</a>
+          </p>
         </div>
       </Section>
 
@@ -111,6 +118,8 @@ export default function FunctionalSynthesisPage() {
           </ImageCaption>
         </figure>
       </Section>
+
+      <ReviewsSection variant="warm" />
 
       {/* Children & Special Needs */}
       <Section>
@@ -186,7 +195,7 @@ export default function FunctionalSynthesisPage() {
       </Section>
 
       {/* Pricing */}
-      <Section variant="warm">
+      <Section variant="warm" id="pricing">
         <SectionHeader
           eyebrow="Pricing"
           title="Session Options"

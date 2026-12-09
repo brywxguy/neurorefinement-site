@@ -1,14 +1,15 @@
 import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Button, Section, SectionHeader, FAQ } from '@/components/ui'
+import { Button, Section, SectionHeader, ImageCaption } from '@/components/ui'
+import { ReviewsSection } from '@/components/reviews/Reviews'
 import { ArrowRight, Award, Heart, Brain, Lightbulb } from 'lucide-react'
 import { siteConfig } from '@/lib/config'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/about', {
   title: 'About Bryan Thunstrom',
-  description: 'Certified ABM NeuroMovement practitioner and strengths-based coach. Learn about Bryan\'s journey from chronic illness to helping others refine movement and renew life.',
+  description: 'Bryan Thunstrom is a certified Anat Baniel Method NeuroMovement practitioner in Carlsbad, CA, trained under Anat Baniel, a student of Moshe Feldenkrais. His story and training.',
 })
 
 export default function AboutPage() {
@@ -203,10 +204,10 @@ export default function AboutPage() {
                 original source.
               </p>
               <p>
-                Anat&apos;s genius lies in translating cutting-edge neuroscience into practical,
-                gentle movement that the brain can actually use. Her work with children with
-                special needs and adults facing limitations has been featured in peer-reviewed
-                research and transformed thousands of lives worldwide.
+                Anat&apos;s genius lies in translating neuroscience into practical, gentle
+                movement that the brain can actually use. She has written about her work with
+                children with special needs and with adults in her books and in published
+                papers, collected on the <Link href="/research">Research page</Link>.
               </p>
               <p>
                 Training with Anat wasn&apos;t just education — it was transformation. It
@@ -223,11 +224,9 @@ export default function AboutPage() {
                 Certification &amp; Continuing Education
               </h3>
               <p>
-                After completing the rigorous ABM NeuroMovement&reg; practitioner training
-                program, I received my certification alongside fellow practitioners who
-                share a commitment to this brain-based approach. The training included
-                hundreds of hours of hands-on practice, anatomy study, and supervised
-                clinical work with both children and adults.
+                I completed the Anat Baniel Method Professional Training Program (540 hours)
+                on May 8, 2011, and received my certification alongside fellow practitioners
+                who share a commitment to this brain-based approach.
               </p>
               <p>
                 I continue to deepen my practice through ongoing education, mentorship,
@@ -238,7 +237,7 @@ export default function AboutPage() {
           <div>
             <div className="aspect-[16/9] rounded-3xl overflow-hidden shadow-lg">
               <Image
-                src="/images/abm-graduation-ceremony.png"
+                src="/images/abm-graduation-ceremony.jpg"
                 alt="Bryan Thunstrom at ABM NeuroMovement practitioner certification ceremony with Anat Baniel and Marcy Lindheimer"
                 width={900}
                 height={506}
@@ -247,7 +246,22 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+        <figure className="max-w-2xl mx-auto mt-12">
+          <Image
+            src="/images/abm-certificate.jpg"
+            alt="Anat Baniel Method certificate stating that Bryan Thunstrom successfully completed the Anat Baniel Method Professional Training Program (540 hours), May 8, 2011, signed by Anat Baniel, Educational Director"
+            width={1232}
+            height={980}
+            sizes="(min-width: 768px) 672px, 100vw"
+            className="w-full h-auto rounded-2xl shadow-lg"
+          />
+          <ImageCaption as="figcaption">
+            Anat Baniel Method Professional Training Program certificate, 540 hours, May 8, 2011.
+          </ImageCaption>
+        </figure>
       </Section>
+
+      <ReviewsSection title="In Clients' Words" />
 
       {/* CTA */}
       <Section variant="warm">

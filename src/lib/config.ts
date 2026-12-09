@@ -6,13 +6,19 @@
 // Public cross streets only; the street address is shared after booking.
 const CROSS_STREETS = 'Tamarack & El Camino Real'
 
+// The site is served from www; the apex redirects there. Canonical URLs, the sitemap,
+// og:url and JSON-LD must all use the host that actually serves.
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.neurorefinement.com')
+  .replace('://neurorefinement.com', '://www.neurorefinement.com')
+  .replace(/\/+$/, '')
+
 export const siteConfig = {
   name: 'NeuroRefinement',
   owner: 'Bryan Thunstrom',
   tagline: 'Refine Movement. Revitalize Life.',
   description:
-    'Gentle, neuroplasticity-based movement learning and strengths-based coaching to help you reduce pain, improve function, and renew your life.',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://neurorefinement.com',
+    'Gentle one-on-one movement lessons in Carlsbad, CA, serving San Diego’s North County. Based on the work of Moshe Feldenkrais and the Anat Baniel Method NeuroMovement. Start with a free intro call.',
+  url: SITE_URL,
   location: {
     city: 'Carlsbad',
     state: 'CA',
@@ -31,6 +37,9 @@ export const siteConfig = {
     formatsCompact: 'Intro calls on Zoom. Group TML classes on Zoom or announced locations.',
     travelCompact: 'Travel available for an added fee.',
     googleBusinessProfile: 'https://maps.app.goo.gl/cvy9Wac52uqBgxca8',
+    googleReviews: 'https://www.google.com/maps/place/NeuroRefinement/data=!4m2!3m1!1s0x4f5071a5df42d91b:0x603d6d2f7486ce5a',
+    // TODO(Bryan): paste the "Ask for reviews" link from Google Business Profile to show a "Leave a review" link.
+    googleLeaveReview: '',
   },
   hours: {
     days: 'Monday–Friday',
@@ -104,12 +113,7 @@ export const booking = {
   intensiveHref: '/contact?type=intensive#inquiry-form',
 }
 
-// ============================================================
-// TESTIMONIALS — the homepage section stays hidden while this list is empty.
-// Add real client quotes (with permission) to show it.
-// ============================================================
-
-export const testimonials: Array<{ quote: string; name: string; location?: string; service?: string }> = []
+// Testimonials live in src/lib/testimonials.ts.
 
 export const isCalConfigured = booking.calUsername !== CAL_USERNAME_PLACEHOLDER && booking.calUsername.trim() !== ''
 
@@ -249,12 +253,11 @@ export const navigation = {
       label: 'Learn',
       children: [
         { label: 'Research', href: '/research', description: 'The science behind the method' },
-        { label: 'Audio Lessons', href: '/lessons', description: 'Voice-guided movement library' },
-        { label: 'Membership', href: '/membership', description: 'Ongoing access & community' },
+        { label: 'Audio Lessons', href: '/lessons', description: 'Free lesson, more coming soon' },
+        { label: 'Membership', href: '/membership', description: 'Coming soon — join the waitlist' },
         { label: 'FAQ', href: '/faq', description: 'Common questions answered' },
       ],
     },
-    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ],
   cta: { label: 'Start Here', href: '/start-here' },

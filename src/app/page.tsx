@@ -1,14 +1,14 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Button, Section, SectionHeader, Card, TestimonialCard } from '@/components/ui'
-import { siteConfig, pricing, booking, lessonThemes, testimonials, otherLessonsNote, freeLesson } from '@/lib/config'
-import { ThemeIcon } from '@/components/ui/ThemeIcon'
+import { Button, Section, SectionHeader, Card } from '@/components/ui'
+import { siteConfig, pricing, booking, otherLessonsNote, freeLesson } from '@/lib/config'
 import { VisitStrip } from '@/components/booking/VisitStrip'
-import { ArrowRight, Play, Brain, Heart, Sparkles, Users, Waves, Target, Sun, Baby } from 'lucide-react'
+import { ReviewsSection } from '@/components/reviews/Reviews'
+import { ArrowRight, Play, Brain, Heart, MapPin, Users, Waves, Target, Sun, Baby, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
-import { pageMetadata } from '@/lib/metadata'
+import { HOME_TITLE, pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = pageMetadata('/')
+export const metadata: Metadata = pageMetadata('/', { absoluteTitle: HOME_TITLE })
 
 export default function HomePage() {
   return (
@@ -21,8 +21,8 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-100 text-brand-700 text-sm font-medium rounded-full mb-6">
-              <Sparkles className="w-4 h-4" />
-              Neuroplasticity-based movement learning
+              <MapPin className="w-4 h-4" aria-hidden="true" />
+              Carlsbad &middot; San Diego North County
             </span>
             <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-brand-900 mb-6 leading-tight">
               Refine Movement.
@@ -30,39 +30,63 @@ export default function HomePage() {
               <span className="text-brand-500">Revitalize Life.</span>
             </h1>
             <p className="text-xl md:text-2xl text-brand-600 leading-relaxed mb-10 max-w-2xl">
-              Gentle, science-informed ABM NeuroMovement lessons that help your brain
-              find new options for ease, function, and vitality.
+              Gentle, hands-on movement lessons in Carlsbad, serving San Diego&apos;s North
+              County. Based on the work of Moshe Feldenkrais and the Anat Baniel
+              Method&reg; NeuroMovement&reg;.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button href="/start-here" size="lg">
                 Start Here — Take the Quiz
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
-              <Button href="/lessons" variant="outline" size="lg">
-                <Play className="mr-2 w-5 h-5" />
-                Browse Lessons
+              <Button href="/functional-synthesis#booking" variant="outline" size="lg">
+                <Phone className="mr-2 w-5 h-5" />
+                Book a {booking.events.freeCall.label}
               </Button>
             </div>
-            <p className="mt-6 text-sm text-brand-400">
-              {siteConfig.location.short}
+            <p className="mt-4 text-sm text-brand-600">
+              {booking.events.freeCall.label}: {booking.events.freeCall.duration} minutes on {booking.events.freeCall.format}, no cost.
+              First lesson ${pricing.abm.newClientLesson.price}; then ${pricing.abm.session.price} per {pricing.abm.session.label}.
             </p>
+            <div className="mt-6 flex items-center gap-4">
+              <Image
+                src="/images/bryan-headshot.jpg"
+                alt="Bryan Thunstrom"
+                width={56}
+                height={56}
+                className="w-14 h-14 rounded-full object-cover border-2 border-white shadow-card"
+              />
+              <div className="text-sm">
+                <p className="font-medium text-brand-800">Bryan Thunstrom, certified Anat Baniel Method&reg; practitioner</p>
+                <p className="text-brand-600">
+                  Trained under Anat Baniel &middot;{' '}
+                  <a href="#reviews" className="text-ocean-600 hover:text-ocean-700 underline underline-offset-2">
+                    Read client reviews
+                  </a>
+                </p>
+                <p className="text-brand-600">{siteConfig.location.short}</p>
+              </div>
+            </div>
           </div>
 
           {/* Hero Image */}
           <div className="hidden lg:block relative">
             <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-warm-lg">
+              {/* TODO(Bryan): source is only 476×336 and looks soft on retina screens. Replace with a
+                  high-resolution photo of Bryan teaching (at least 1600px tall). */}
               <Image
                 src="/images/hero-atm-class.jpeg"
-                alt="Anat Baniel Method group class — students practicing gentle floor movements"
-                width={800}
-                height={1000}
+                alt="Students lying on mats during a gentle group movement lesson"
+                width={476}
+                height={336}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover w-full h-full grayscale"
                 priority
               />
             </div>
             <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-card border border-brand-100/50 px-5 py-3">
               <p className="text-xs font-medium text-brand-600">Neuroplasticity-based movement</p>
-              <p className="text-xs text-brand-400">Gentle &middot; Precise &middot; Transformative</p>
+              <p className="text-xs text-brand-600">Gentle &middot; Precise &middot; Transformative</p>
             </div>
           </div>
           </div>
@@ -96,38 +120,38 @@ export default function HomePage() {
         <SectionHeader
           eyebrow="Who this is for"
           title="Find Your Path to Ease"
-          description="Whether you're an athlete refining performance, someone navigating chronic pain, or simply seeking more vitality — there's a place for you here."
+          description="Whether you're an athlete refining performance, someone living with discomfort, or simply seeking more vitality — there's a place for you here."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
           {[
             {
               icon: <Waves className="w-7 h-7" />,
               title: 'Active Adults & Athletes',
-              description: 'Surfers, skiers, and weekend warriors seeking better coordination, balance, and injury-resilient movement.',
-              href: '/lessons?theme=athletes',
+              description: 'Surfers, skiers, and weekend warriors exploring smoother coordination and balance.',
+              href: '/start-here',
             },
             {
               icon: <Sun className="w-7 h-7" />,
               title: 'Older Adults',
-              description: 'Improve balance, prevent falls, and move with more vitality. Gentle lessons that respect where you are today.',
-              href: '/lessons?theme=balance-fall-prevention',
+              description: 'Explore balance, steadiness, and easier everyday movement. Gentle lessons that respect where you are today.',
+              href: '/start-here',
             },
             {
               icon: <Target className="w-7 h-7" />,
               title: 'Busy Professionals',
-              description: 'Undo the damage of desk work. Release neck and shoulder tension, improve posture, and breathe easier.',
-              href: '/lessons?theme=neck-shoulders',
+              description: 'Desk days add up. Explore easier ways to sit, turn, and breathe, with less effort in your neck and shoulders.',
+              href: '/start-here',
             },
             {
               icon: <Heart className="w-7 h-7" />,
-              title: 'Chronic Pain & Neuropathy',
-              description: 'Thoracic Outlet Syndrome, nerve pain, and persistent aches. A gentle, neuroplasticity-based alternative to forcing through pain.',
-              href: '/lessons?theme=tos-upper-extremity',
+              title: 'Living with Discomfort',
+              description: 'Persistent aches or nerve discomfort? Gentle lessons that explore easier ways to move, without forcing.',
+              href: '/start-here',
             },
             {
               icon: <Baby className="w-7 h-7" />,
               title: 'Children with Special Needs',
-              description: 'Brain-based movement for children with developmental challenges, cerebral palsy, autism spectrum, and other neurological conditions.',
+              description: 'Gentle, playful one-on-one lessons for children, with a parent or guardian always present.',
               href: '/children',
             },
           ].map((segment) => (
@@ -162,18 +186,18 @@ export default function HomePage() {
             {
               step: '02',
               title: 'Try a Free Lesson',
-              description: 'Experience a gentle guided movement lesson. No equipment needed — just a comfortable place to lie down.',
+              description: 'Experience a gentle guided audio lesson, free with your email. No equipment needed — just a comfortable place to lie down.',
               cta: { label: freeLesson.label, href: freeLesson.href },
             },
             {
               step: '03',
               title: 'Book or Browse',
-              description: `Ready for more? Book a ${booking.events.freeCall.label} or your ${booking.events.newClientLesson.label}, join a TML lesson, or explore the audio lesson library at your own pace.`,
+              description: `Ready for more? Book a ${booking.events.freeCall.label} or your ${booking.events.newClientLesson.label}, or ask about individual TML lessons.`,
               cta: { label: 'See Options', href: '/work-with-me' },
             },
           ].map((step) => (
             <div key={step.step} className="text-center">
-              <span className="inline-block font-display text-5xl text-brand-200 mb-4">
+              <span className="inline-block font-display text-5xl text-brand-400 mb-4" aria-hidden="true">
                 {step.step}
               </span>
               <h3 className="font-display text-xl text-brand-800 mb-3">{step.title}</h3>
@@ -193,15 +217,15 @@ export default function HomePage() {
         <SectionHeader
           eyebrow="Services"
           title="How We Work Together"
-          description="From precision 1:1 sessions to on-demand audio lessons — choose the format that fits your life."
+          description="From one-on-one hands-on lessons to a free guided audio lesson — choose the format that fits your life."
         />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {[
             {
               icon: <Brain className="w-6 h-6" />,
               title: 'Functional Synthesis',
-              subtitle: '1:1 hands-on lessons',
-              description: 'Gentle, precise movement lessons guided by touch. Your brain learns new patterns for better coordination, less pain, and expanded possibilities.',
+              subtitle: pricing.abm.session.label,
+              description: 'Gentle, precise movement lessons guided by touch, at the Carlsbad home studio. Your brain explores new patterns for more ease and coordination.',
               price: `$${pricing.abm.session.price} · about ${pricing.abm.session.duration} min`,
               href: '/functional-synthesis',
             },
@@ -215,10 +239,10 @@ export default function HomePage() {
             },
             {
               icon: <Play className="w-6 h-6" />,
-              title: 'Audio Lesson Library',
-              subtitle: 'Voice-guided movement lessons',
-              description: "On-demand lessons organized by theme — backs, posture, surfing, stress, TOS, and more. Learn at your own pace, anytime, anywhere.",
-              price: `From $${pricing.lessons.single.price}`,
+              title: 'Voice-Guided Lessons',
+              subtitle: `Start with the ${freeLesson.label}, ${freeLesson.title}`,
+              description: 'A gentle guided audio lesson you can do at home, free with your email. More themed lessons are in production.',
+              price: 'Free lesson available now',
               href: '/lessons',
             },
           ].map((service) => (
@@ -236,36 +260,6 @@ export default function HomePage() {
           ))}
         </div>
         <p className="text-center text-brand-600 leading-relaxed mt-8 max-w-2xl mx-auto">{otherLessonsNote}</p>
-      </Section>
-
-      {/* ============================================================
-          LESSON THEMES PREVIEW
-          ============================================================ */}
-      <Section variant="light">
-        <SectionHeader
-          eyebrow="Audio Lesson Library"
-          title="Explore by Theme"
-          description="Each lesson is a guided movement exploration — 15 to 45 minutes of gentle learning for your brain and body."
-        />
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {lessonThemes.slice(0, 10).map((theme) => (
-            <Link
-              key={theme.slug}
-              href={`/lessons?theme=${theme.slug}`}
-              className="group flex flex-col items-center text-center p-5 rounded-2xl bg-white border border-brand-100/50 hover:shadow-card hover:-translate-y-0.5 transition-all"
-            >
-              <ThemeIcon slug={theme.slug} size={28} className="mb-3" />
-              <span className="text-sm font-medium text-brand-700 group-hover:text-brand-900 transition-colors">
-                {theme.label}
-              </span>
-            </Link>
-          ))}
-        </div>
-        <div className="text-center mt-8">
-          <Button href="/lessons" variant="outline">
-            View All {lessonThemes.length} Themes <ArrowRight className="ml-2 w-4 h-4" />
-          </Button>
-        </div>
       </Section>
 
       {/* ============================================================
@@ -289,9 +283,10 @@ export default function HomePage() {
               </p>
               <p>
                 That journey led me to the Anat Baniel Method&reg; NeuroMovement&reg; — a
-                gentle, neuroplasticity-based approach that taught my brain to find new options
-                where I thought none existed. As a certified ABM practitioner and strengths-based
-                coach, I now help others discover the same thing.
+                gentle, neuroplasticity-based approach developed by Anat Baniel, a former student
+                of Dr. Moshe Feldenkrais. It taught my brain to find new options where I thought
+                none existed. As a certified ABM practitioner and strengths-based coach, I now
+                help others discover the same thing.
               </p>
               <p>
                 Whether you&apos;re navigating chronic pain, chasing athletic performance, or
@@ -326,6 +321,8 @@ export default function HomePage() {
         </div>
       </Section>
 
+      <ReviewsSection description="Unedited words from public Google reviews of Bryan's lessons." />
+
       {/* ============================================================
           PLAN YOUR VISIT
           ============================================================ */}
@@ -344,24 +341,6 @@ export default function HomePage() {
       </Section>
 
       {/* ============================================================
-          TESTIMONIALS — hidden until real quotes are added in config.ts
-          ============================================================ */}
-      {testimonials.length > 0 && (
-        <Section>
-          <SectionHeader
-            eyebrow="What people are saying"
-            title="Real Stories of Refinement"
-            description="Hear from people who've experienced the difference gentle, brain-based learning can make."
-          />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((t) => (
-              <TestimonialCard key={t.name + t.quote.slice(0, 20)} {...t} />
-            ))}
-          </div>
-        </Section>
-      )}
-
-      {/* ============================================================
           MEMBERSHIP CTA
           ============================================================ */}
       <Section variant="dark" className="relative grain">
@@ -376,19 +355,19 @@ export default function HomePage() {
           </svg>
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <span className="inline-block text-sm font-medium text-brand-300 uppercase tracking-wider mb-3">
-            Membership
+            Membership &middot; Coming soon
           </span>
           <h2 className="font-display text-3xl md:text-4xl text-white mb-6">
             Ongoing Refinement, Ongoing Support
           </h2>
           <p className="text-lg text-brand-200 leading-relaxed mb-8">
-            Join the NeuroRefinement community for ${pricing.membership.standard.price}/month.
-            Get full access to the lesson library, monthly live classes, new lesson drops,
-            Q&amp;A sessions, and member discounts on 1:1 services.
+            A NeuroRefinement membership is in development: a growing library of voice-guided
+            lessons, live group classes, and Q&amp;A with Bryan. Join the waitlist to hear when
+            it opens.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button href="/membership" variant="primary" size="lg">
-              Learn About Membership
+            <Button href="/membership#waitlist" variant="primary" size="lg">
+              Join the Waitlist
             </Button>
             <Button href="/start-here" variant="outline" size="lg" className="border-brand-400 text-brand-200 hover:bg-brand-800">
               Not Sure? Start Here
