@@ -122,38 +122,38 @@ export default function HomePage() {
         <SectionHeader
           eyebrow="Who this is for"
           title="Find Your Path to Ease"
-          description="Whether you're an athlete refining performance, someone living with discomfort, or simply seeking more vitality — there's a place for you here."
+          description="Whether you're an athlete refining performance, someone navigating chronic pain, or simply seeking more vitality — there's a place for you here."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
           {[
             {
               icon: <Waves className="w-7 h-7" />,
               title: 'Active Adults & Athletes',
-              description: 'Surfers, skiers, and weekend warriors exploring smoother coordination and balance.',
+              description: 'Surfers, skiers, and weekend warriors seeking better coordination, balance, and more adaptable, resilient movement.',
               href: '/start-here',
             },
             {
               icon: <Sun className="w-7 h-7" />,
               title: 'Older Adults',
-              description: 'Explore balance and steadiness, and move with more ease and vitality. Gentle lessons that respect where you are today.',
+              description: 'Improve balance and steadiness, and move with more confidence and vitality. Gentle lessons that respect where you are today.',
               href: '/start-here',
             },
             {
               icon: <Target className="w-7 h-7" />,
               title: 'Busy Professionals',
-              description: 'Desk days add up. Explore easier ways to sit, turn, and breathe, with less effort in your neck and shoulders.',
+              description: 'Release neck and shoulder tension, improve posture, and breathe easier, even after long days at a desk.',
               href: '/start-here',
             },
             {
               icon: <Heart className="w-7 h-7" />,
-              title: 'Living with Chronic Discomfort & Nerve Sensitivity',
-              description: 'Including Thoracic Outlet Syndrome. A gentle, neuroplasticity-based way to explore ease instead of forcing through discomfort.',
+              title: 'Living with Chronic Pain',
+              description: 'Thoracic Outlet Syndrome, nerve pain, or persistent aches? Discover a gentle, neuroplasticity-based way to move with more ease, instead of forcing through pain.',
               href: '/start-here',
             },
             {
               icon: <Baby className="w-7 h-7" />,
-              title: 'Children & Families',
-              description: 'Gentle, playful brain-based movement for children with special needs, always with a parent or guardian present.',
+              title: 'Children with Special Needs',
+              description: 'Playful, brain-based movement lessons that help children discover new ways to move and learn, always with a parent or guardian present.',
               href: '/children',
             },
           ].map((segment) => (
@@ -219,7 +219,7 @@ export default function HomePage() {
         <SectionHeader
           eyebrow="Services"
           title="How We Work Together"
-          description="From one-on-one hands-on lessons to a free guided audio lesson — choose the format that fits your life."
+          description="From precision 1:1 hands-on sessions to guided audio lessons — choose the format that fits your life."
         />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {[
@@ -227,7 +227,7 @@ export default function HomePage() {
               icon: <Brain className="w-6 h-6" />,
               title: 'Functional Synthesis',
               subtitle: pricing.abm.session.label,
-              description: 'Gentle, precise movement lessons guided by touch. Your brain learns new patterns for easier coordination, more comfort, and expanded possibilities.',
+              description: 'Gentle, precise movement lessons guided by touch. Your brain learns new patterns for better coordination, greater ease, and expanded possibilities. Many people also report less pain and tension.',
               price: `$${pricing.abm.session.price} · about ${pricing.abm.session.duration} min`,
               href: '/functional-synthesis',
             },

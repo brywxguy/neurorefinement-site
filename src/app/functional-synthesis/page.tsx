@@ -13,7 +13,7 @@ import { ReviewsSection } from '@/components/reviews/Reviews'
 export const metadata: Metadata = pageMetadata('/functional-synthesis', {
   title: 'Functional Synthesis Lessons (1:1) | Anat Baniel Method NeuroMovement',
   description:
-    'Gentle, hands-on Functional Synthesis lessons (1:1) that help your brain learn new options for ease, comfort and movement.',
+    'Gentle, hands-on Functional Synthesis lessons (1:1) that help your brain learn new options. Improve function, move with more ease, and discover new movement possibilities. Carlsbad, CA.',
 })
 
 const studioLocation = (
@@ -88,12 +88,12 @@ export default function FunctionalSynthesisPage() {
             <h3 className="font-display text-xl text-brand-800">Benefits people report</h3>
             <div className="space-y-4">
               {[
-                'More ease and comfort in the body (even with long-standing tension)',
+                'Less pain and tension, even when it\'s long-standing',
                 'Better posture and easier breathing',
                 'Improved balance and coordination',
                 'Greater range of motion without forcing',
                 'Feeling "taller," lighter, or more connected',
-                'A calmer, more settled feeling; some people sleep more easily',
+                'Better sleep and less stress',
               ].map((item, i) => (
                 <div key={i} className="flex gap-3">
                   <CheckCircle className="w-5 h-5 text-ocean-500 shrink-0 mt-0.5" />
@@ -140,9 +140,9 @@ export default function FunctionalSynthesisPage() {
                 helping their nervous system discover new pathways for learning and movement.
               </p>
               <p>
-                Through gentle, playful touch and movement, we give your child&apos;s brain room
-                to explore and discover new possibilities, alongside the care they already
-                receive. The approach is
+                Through gentle, playful touch and movement, the method is designed to give your
+                child&apos;s brain rich new information, and parents often see new skills and
+                milestones emerge, alongside the care their child already receives. The approach is
                 non-invasive, pain-free, and works <em>with</em> your child&apos;s natural
                 curiosity and brain plasticity.
               </p>

@@ -38,6 +38,6 @@ export const faqItems: Array<{ question: string; answer: string }> = [
   },
   {
     question: 'Do you work with children?',
-    answer: 'Yes. Families come for many reasons. Some children have a diagnosis, and some don\'t. We start by noticing what your child can do and what they\'re curious about, and we build from there. Sessions are gentle and playful, and a parent or guardian is always present. I offer both individual sessions and intensive packages for families traveling to Carlsbad.',
+    answer: 'Absolutely. Working with children with special needs is at the heart of the Anat Baniel Method. Families come for many reasons; some children have a diagnosis, and some don\'t. We start with what your child can do and what they\'re curious about, and build from there. Parents often notice their child moving, exploring and engaging with new ease and curiosity. Sessions are gentle and playful, and a parent or guardian is always present. I offer both individual sessions and intensive packages for families traveling to Carlsbad.',
   },
 ]

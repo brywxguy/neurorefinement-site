@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/about', {
   title: 'About Bryan Thunstrom',
-  description: 'Bryan Thunstrom is a certified Anat Baniel Method NeuroMovement practitioner in Carlsbad, CA, trained under Anat Baniel, a student of Moshe Feldenkrais. His story and training.',
+  description: 'Bryan Thunstrom is a certified Anat Baniel Method NeuroMovement practitioner in Carlsbad, CA. Learn about his journey from chronic illness to helping others refine movement and renew life.',
 })
 
 export default function AboutPage() {
@@ -204,8 +204,8 @@ export default function AboutPage() {
                 original source.
               </p>
               <p>
-                Anat&apos;s genius lies in translating neuroscience into practical, gentle
-                movement that the brain can actually use. Her work with children with special
+                Anat&apos;s genius lies in translating cutting-edge neuroscience into practical,
+                gentle movement that the brain can actually use. Her work with children with special
                 needs and adults facing limitations has been discussed in peer-reviewed publications
                 (see the <Link href="/research">Research page</Link>) and has inspired
                 practitioners and families worldwide.
@@ -225,7 +225,7 @@ export default function AboutPage() {
                 Certification &amp; Continuing Education
               </h3>
               <p>
-                I completed the Anat Baniel Method Professional Training Program (540 hours)
+                I completed the rigorous Anat Baniel Method Professional Training Program (540 hours)
                 on May 8, 2011, and received my certification alongside fellow practitioners
                 who share a commitment to this brain-based approach. The training included
                 hundreds of hours of hands-on practice, anatomy study, and supervised practice
