@@ -19,7 +19,7 @@ export function ReviewCard({ name, source, rating, subtitle, excerpt, quote }: T
     <Card hover={false} className="flex flex-col h-full">
       <figure className="flex flex-col h-full">
         {rating ? <Stars rating={rating} /> : null}
-        <blockquote className="mt-4 flex-1 text-brand-700 leading-relaxed">
+        <blockquote className="mt-4 flex-1 text-brand-700 leading-relaxed [&:has(details[open])>p]:hidden">
           {excerpt ? (
             <>
               <p>&ldquo;{excerpt}&rdquo;</p>

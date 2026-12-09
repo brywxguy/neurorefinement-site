@@ -59,7 +59,7 @@ export function InterestForm({ topic, sourcePage, submitLabel = 'Notify Me', suc
         </div>
         <p className="font-display text-xl text-brand-900 mb-2">{successTitle}</p>
         <p className="text-brand-600">
-          Thanks! Bryan will email you about {topic.toLowerCase()}. Questions? Call{' '}
+          Thanks! Bryan will email you when it opens. Questions? Call{' '}
           <a href={`tel:${siteConfig.contact.phoneE164}`} className="text-ocean-600 hover:text-ocean-700">
             {siteConfig.contact.phone}
           </a>
