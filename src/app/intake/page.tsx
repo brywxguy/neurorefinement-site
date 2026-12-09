@@ -213,7 +213,7 @@ export default function IntakeFormPage() {
             Your intake form has been submitted securely. Bryan will review your information
             before your first session.
           </p>
-          <p className="text-brand-400 text-sm mb-8">
+          <p className="text-brand-600 text-sm mb-8">
             If you haven&apos;t already, you can now book your session through our scheduling page.
           </p>
           <Button href="/functional-synthesis" variant="primary" size="lg">
@@ -232,11 +232,11 @@ export default function IntakeFormPage() {
           <h1 className="font-display text-3xl md:text-4xl text-brand-900 mb-2">
             New Client Intake Form
           </h1>
-          <p className="text-brand-400 mb-1 flex items-center gap-2">
+          <p className="text-brand-600 mb-1 flex items-center gap-2">
             <Shield className="w-4 h-4" />
             Confidential — Your information is stored securely and never shared.
           </p>
-          <p className="text-sm text-brand-300 mb-6">
+          <p className="text-sm text-brand-600 mb-6">
             Please complete all sections before your first session. Takes approximately 10 minutes.
           </p>
 
@@ -251,7 +251,7 @@ export default function IntakeFormPage() {
               />
             ))}
           </div>
-          <p className="text-xs text-brand-300">
+          <p className="text-xs text-brand-600">
             Step {currentIndex + 1} of {STEPS.length}: <span className="text-brand-500 font-medium">{STEPS[currentIndex].label}</span>
           </p>
         </div>
@@ -341,14 +341,14 @@ export default function IntakeFormPage() {
                     Pain / discomfort level (0 = none, 10 = worst imaginable)
                   </label>
                   <div className="flex items-center gap-4">
-                    <span className="text-sm text-brand-400">0</span>
+                    <span className="text-sm text-brand-600">0</span>
                     <input
                       type="range" min="0" max="10" step="1"
                       value={form.painLevel}
                       onChange={(e) => update('painLevel', parseInt(e.target.value))}
                       className="flex-1 accent-brand-500"
                     />
-                    <span className="text-sm text-brand-400">10</span>
+                    <span className="text-sm text-brand-600">10</span>
                     <span className="font-display text-2xl text-brand-700 w-8 text-center">{form.painLevel}</span>
                   </div>
                 </div>

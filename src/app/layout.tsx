@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { MobileActionBar } from '@/components/layout/MobileActionBar'
 import { siteConfig } from '@/lib/config'
 import { CREAM, MASK_ICON_COLOR } from '@/lib/brand-mark'
 import { DEFAULT_TITLE } from '@/lib/metadata'
@@ -17,15 +18,15 @@ export const metadata: Metadata = {
     'Anat Baniel Method',
     'NeuroMovement',
     'Feldenkrais',
+    'Moshe Feldenkrais',
+    'Functional Synthesis',
     'neuroplasticity',
     'movement lessons',
-    'pain relief',
     'Carlsbad CA',
     'Carlsbad 92008',
+    'San Diego North County',
     'gentle movement',
-    'Thoracic Outlet Syndrome',
     'balance',
-    'fall prevention',
   ],
   authors: [{ name: siteConfig.owner }],
   creator: siteConfig.owner,
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: DEFAULT_TITLE,
     description: siteConfig.description,
   },
@@ -80,12 +81,19 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body className="font-body antialiased">
+      <body className="font-body antialiased pb-16 md:pb-0">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-brand-900 focus:px-5 focus:py-3 focus:text-white"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="min-h-screen pt-16 md:pt-20">
+        <main id="main-content" tabIndex={-1} className="min-h-screen pt-16 md:pt-20 focus:outline-none">
           {children}
         </main>
         <Footer />
+        <MobileActionBar />
       </body>
     </html>
   )

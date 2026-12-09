@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { siteConfig } from '@/lib/config'
+import { freeLesson, siteConfig } from '@/lib/config'
+import { localBusinessJsonLd } from '@/lib/structured-data'
 import { Logo } from '@/components/ui/Logo'
 import { SocialLinks } from './SocialLinks'
 
@@ -35,6 +36,24 @@ export function Footer() {
               >
                 Find us on Google
               </a>
+              <a
+                href={siteConfig.location.googleReviews}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-brand-300 hover:text-white transition-colors"
+              >
+                Read our Google reviews
+              </a>
+              {siteConfig.location.googleLeaveReview && (
+                <a
+                  href={siteConfig.location.googleLeaveReview}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-brand-300 hover:text-white transition-colors"
+                >
+                  Leave a review
+                </a>
+              )}
             </div>
             <SocialLinks />
           </div>
@@ -57,7 +76,6 @@ export function Footer() {
             <h3 className="font-display text-white text-lg mb-4">Resources</h3>
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/about" className="text-brand-300 hover:text-white transition-colors">About Bryan</Link></li>
-              <li><Link href="/blog" className="text-brand-300 hover:text-white transition-colors">Blog</Link></li>
               <li><Link href="/research" className="text-brand-300 hover:text-white transition-colors">Research & Evidence</Link></li>
               <li><Link href="/faq" className="text-brand-300 hover:text-white transition-colors">FAQ</Link></li>
               <li><Link href="/start-here" className="text-brand-300 hover:text-white transition-colors">Start Here</Link></li>
@@ -69,80 +87,40 @@ export function Footer() {
           <div>
             <h3 className="font-display text-white text-lg mb-4">Stay Connected</h3>
             <p className="text-sm text-brand-300 mb-4">
-              Get a free movement lesson and weekly insights on neuroplasticity, movement, and mindful living.
+              Try the free lesson, {freeLesson.title} (free with your email), and hear when new
+              lessons and classes open.
             </p>
-            <form className="flex gap-2" action="/api/newsletter" method="POST">
-              <input
-                type="email"
-                name="email"
-                placeholder="Your email"
-                required
-                className="flex-1 px-4 py-2.5 bg-brand-800 border border-brand-700 rounded-lg text-sm text-white placeholder:text-brand-500 focus:outline-none focus:border-brand-400"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2.5 bg-brand-500 text-white text-sm font-medium rounded-lg hover:bg-brand-400 transition-colors whitespace-nowrap"
+            <div className="flex flex-col items-start gap-3 text-sm">
+              <Link
+                href={freeLesson.href}
+                className="inline-flex px-4 py-2.5 bg-brand-500 text-white font-medium rounded-lg hover:bg-brand-400 transition-colors"
               >
-                Join
-              </button>
-            </form>
+                Get the {freeLesson.label}
+              </Link>
+              <Link href="/classes#notify" className="text-brand-300 hover:text-white transition-colors underline underline-offset-2">
+                Get notified about classes
+              </Link>
+            </div>
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="border-t border-brand-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-brand-500">
+          <p className="text-xs text-brand-300">
             &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </p>
-          <div className="flex gap-6 text-xs text-brand-500">
-            <Link href="/privacy" className="hover:text-brand-300 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-brand-300 transition-colors">Terms of Service</Link>
-            <Link href="/disclaimer" className="hover:text-brand-300 transition-colors">Disclaimer</Link>
-            <Link href="/refund-policy" className="hover:text-brand-300 transition-colors">Refund Policy</Link>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-brand-300">
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="/disclaimer" className="hover:text-white transition-colors">Disclaimer</Link>
+            <Link href="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link>
           </div>
         </div>
       </div>
 
-      {/* LocalBusiness Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'LocalBusiness',
-            name: siteConfig.name,
-            description: siteConfig.description,
-            url: siteConfig.url,
-            telephone: siteConfig.contact.phoneE164,
-            hasMap: siteConfig.location.googleBusinessProfile,
-            sameAs: [siteConfig.location.googleBusinessProfile, siteConfig.social.x, siteConfig.social.instagram].filter(Boolean),
-            address: {
-              '@type': 'PostalAddress',
-              addressLocality: siteConfig.location.city,
-              addressRegion: siteConfig.location.state,
-              postalCode: siteConfig.location.postalCode,
-              addressCountry: 'US',
-            },
-            openingHoursSpecification: [
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-                opens: '09:00',
-                closes: '14:00',
-              },
-            ],
-            areaServed: [
-              { '@type': 'City', name: 'Carlsbad' },
-              { '@type': 'AdministrativeArea', name: 'North County San Diego' },
-              { '@type': 'State', name: 'California' },
-            ],
-            priceRange: '$$',
-            founder: {
-              '@type': 'Person',
-              name: siteConfig.owner,
-            },
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()) }}
       />
     </footer>
   )

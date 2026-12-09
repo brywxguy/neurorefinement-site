@@ -220,7 +220,7 @@ export default function ResearchPage() {
                   <Microscope className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs text-brand-400 mb-1">
+                  <p className="text-xs text-brand-600 mb-1">
                     {paper.authors} ({paper.year}) &mdash; <em>{paper.journal}</em>
                   </p>
                   <h3 className="font-display text-lg text-brand-800 mb-2 leading-snug">
@@ -241,7 +241,7 @@ export default function ResearchPage() {
                       </a>
                     )}
                     {paper.doi && (
-                      <span className="text-xs text-brand-300 font-mono">
+                      <span className="text-xs text-brand-600 font-mono">
                         DOI: {paper.doi}
                       </span>
                     )}
@@ -269,7 +269,7 @@ export default function ResearchPage() {
                   <h3 className="font-display text-base text-brand-800 leading-snug">
                     <em>{book.title}</em>
                   </h3>
-                  <p className="text-xs text-brand-400">{book.author} ({book.year})</p>
+                  <p className="text-xs text-brand-600">{book.author} ({book.year})</p>
                 </div>
               </div>
               <p className="text-sm text-brand-600 leading-relaxed mb-4">
@@ -314,7 +314,7 @@ export default function ResearchPage() {
                   </h3>
                   <p className="text-xs text-brand-500 leading-relaxed">{resource.description}</p>
                 </div>
-                <ExternalLink className="w-4 h-4 text-brand-300 shrink-0" />
+                <ExternalLink className="w-4 h-4 text-brand-500 shrink-0" />
               </a>
             )
           })}
@@ -335,7 +335,7 @@ export default function ResearchPage() {
             research on neuroplasticity, motor learning, and brain-based rehabilitation. This
             page will be updated as new studies are published.
           </p>
-          <p className="text-sm text-brand-400 mb-8">
+          <p className="text-sm text-brand-600 mb-8">
             Have a research paper or resource to suggest? I&apos;d love to hear about it.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -352,7 +352,7 @@ export default function ResearchPage() {
       {/* ── Disclaimer ── */}
       <Section variant="light">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-xs text-brand-400 leading-relaxed">
+          <p className="text-xs text-brand-600 leading-relaxed">
             <strong>Disclaimer:</strong> The research cited on this page is provided for educational
             purposes only. NeuroRefinement provides wellness education and movement-based learning,
             not medical diagnosis or treatment. The Anat Baniel Method and Feldenkrais Method are
