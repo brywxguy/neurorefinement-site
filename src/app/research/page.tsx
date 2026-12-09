@@ -58,7 +58,7 @@ const coreResearch = [
     year: 2015,
     title: 'Changes in neural resting state activity in primary and higher-order motor areas induced by a short sensorimotor intervention based on the Feldenkrais Method',
     journal: 'Frontiers in Human Neuroscience, 9',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/26029085/',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/25972804/',
     summary: 'Brain imaging study using fMRI showing measurable neural changes in motor areas after Feldenkrais Functional Integration sessions — direct evidence that these gentle, awareness-based methods change the brain.',
   },
   {
@@ -66,7 +66,7 @@ const coreResearch = [
     year: 2017,
     title: 'Feldenkrais Movement Lessons Improve Older Adults\' Awareness, Comfort, and Function',
     journal: 'Gerontology & Geriatric Medicine, Volume 3',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/28840153/',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/28840179/',
     summary: 'Study showing that Awareness Through Movement lessons improve self-awareness, physical comfort, and daily function in older adults — directly relevant to NeuroRefinement\'s work with aging and fall prevention.',
   },
 ]
