@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { Button, Section } from '@/components/ui'
-import { ArrowRight, ArrowLeft, CheckCircle, Shield, AlertTriangle } from 'lucide-react'
+import { ArrowRight, ArrowLeft, CheckCircle, Shield, Info } from 'lucide-react'
+import { CANCELLATION_POLICY, LEGAL_ENTITY } from '@/lib/legal'
 import { FormError, HoneypotField } from '@/components/forms/fields'
 import { HONEYPOT_FIELD } from '@/lib/inquiries'
 import { submitInquiry } from '@/lib/submit-inquiry'
@@ -438,12 +439,25 @@ export default function IntakeFormPage() {
               <>
                 <h2 className="font-display text-xl text-brand-900 mb-4">Consent &amp; Agreement</h2>
 
-                <div className="bg-gold-50 border border-gold-200 rounded-xl p-4 mb-6">
-                  <p className="text-gold-700 text-sm font-medium flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                    PLACEHOLDER — This consent language must be reviewed by a licensed attorney
-                    before use with clients.
+                <div className="bg-sand-50 rounded-xl p-5 mb-6 space-y-3 text-sm text-brand-600">
+                  <p className="flex items-start gap-2 text-brand-700 font-medium">
+                    <Info className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    {LEGAL_ENTITY}
                   </p>
+                  <p>
+                    NeuroRefinement provides educational wellness services, not medical treatment,
+                    diagnosis, or therapy, and is not a substitute for medical care. Please keep
+                    working with your healthcare providers and consult them about any medical
+                    questions.
+                  </p>
+                  <div>
+                    <p className="font-medium text-brand-700 mb-1">Cancellation policy</p>
+                    <ul className="list-disc pl-5 space-y-1">
+                      {CANCELLATION_POLICY.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
                 <div className="space-y-6">
@@ -497,11 +511,11 @@ export default function IntakeFormPage() {
                       />
                       <span className="text-sm text-brand-700">
                         I have read and acknowledge the{' '}
-                        <a href="/privacy" className="text-sage-500 underline">Privacy Policy</a>{' '}
-                        and{' '}
-                        <a href="/disclaimer" className="text-sage-500 underline">Disclaimer</a>.
-                        I understand that NeuroRefinement provides educational wellness services,
-                        not medical treatment.
+                        <a href="/privacy" className="text-sage-600 underline">Privacy Policy</a>,{' '}
+                        <a href="/disclaimer" className="text-sage-600 underline">Disclaimer</a>,{' '}
+                        <a href="/terms" className="text-sage-600 underline">Terms of Service</a>{' '}
+                        and the cancellation policy above. I understand that NeuroRefinement provides
+                        educational wellness services, not medical treatment.
                       </span>
                     </label>
                     <label className="flex items-start gap-3 cursor-pointer">
