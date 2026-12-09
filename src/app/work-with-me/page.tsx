@@ -7,8 +7,8 @@ import { VisitStrip } from '@/components/booking/VisitStrip'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/work-with-me', {
-  title: 'Work With Me',
-  description: 'Overview of NeuroRefinement services — one-on-one Functional Synthesis lessons based on the Anat Baniel Method NeuroMovement, strengths-based coaching, individual or group TML lessons, and voice-guided lessons. Find the right fit for you.',
+  title: 'Work With Me — Lessons & Coaching in Carlsbad, CA',
+  description: 'One-on-one Functional Synthesis lessons based on the Anat Baniel Method NeuroMovement, TML lessons, coaching and a free voice-guided lesson. Carlsbad, CA.',
 })
 
 export default function WorkWithMePage() {
@@ -107,7 +107,7 @@ export default function WorkWithMePage() {
             </div>
             <div className="text-center md:text-right">
               <ButtonLabel id="tml-cta">
-                See Schedule <ArrowRight className="ml-2 w-4 h-4" />
+                Learn More <ArrowRight className="ml-2 w-4 h-4" />
               </ButtonLabel>
             </div>
           </Card>
@@ -123,11 +123,11 @@ export default function WorkWithMePage() {
               </div>
               <h2 id="lessons-title" className="font-display text-2xl text-brand-900 mb-3 group-hover:text-brand-600 transition-colors">Audio Lesson Library</h2>
               <p className="text-brand-600 leading-relaxed mb-4">
-                Voice-guided movement lessons organized by theme. Your anytime companion
-                for backs, posture, surfing, stress, TOS, and 15+ more themes.
+                Start with the free voice-guided lesson, The Reset, free with your email.
+                More themed lessons are in production.
               </p>
               <p className="text-sm text-brand-500">
-                From ${pricing.lessons.single.price}/lesson &middot; Bundles &amp; membership available
+                Free lesson available now &middot; Membership coming soon
               </p>
             </div>
             <div className="text-center md:text-right">

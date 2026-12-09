@@ -1,8 +1,10 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 import { Button, Section, SectionHeader, Card, PriceTag, FAQ } from '@/components/ui'
 import { ArrowRight, Calendar, Users, MapPin, Clock, CheckCircle } from 'lucide-react'
 import { pricing, siteConfig } from '@/lib/config'
 import { pageMetadata } from '@/lib/metadata'
+import { InterestForm } from '@/components/forms/InterestForm'
 
 export const metadata: Metadata = pageMetadata('/classes', {
   title: 'TML — Transformational Movement Lessons (Individual or Group)',
@@ -29,8 +31,8 @@ export default function ClassesPage() {
             Bryan offers individual TML lessons by request, group TML lessons, and voice-guided
             lessons you can do at home.
           </p>
-          <Button href="#schedule" size="lg">
-            See Schedule <ArrowRight className="ml-2 w-5 h-5" />
+          <Button href="#notify" size="lg">
+            Get Notified When Classes Open <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
         </div>
       </Section>
@@ -44,6 +46,7 @@ export default function ClassesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           <div className="space-y-4">
             {[
+              // TODO(Bryan): decide this wording before adding demo clips (e.g. "optional demos for orientation").
               'Guided verbal instructions — no demonstrations to copy',
               'Gentle, slow movements performed lying down or sitting',
               'Focus on awareness and quality, not repetition or effort',
@@ -69,14 +72,14 @@ export default function ClassesPage() {
         </div>
       </Section>
 
-      {/* Pricing */}
+      {/* Pricing — TODO(Bryan): keep or hide the 6-Week Series and Monthly Unlimited Pass until classes run? */}
       <Section variant="warm">
         <SectionHeader eyebrow="Pricing" title="Class Options" description={siteConfig.location.groupClasses} />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
           <Card className="text-center">
             <h3 className="font-display text-lg text-brand-800 mb-2">{pricing.classes.dropIn.label}</h3>
             <PriceTag price={pricing.classes.dropIn.price} />
-            <p className="text-xs text-brand-400 mt-3">No commitment required</p>
+            <p className="text-xs text-brand-600 mt-3">No commitment required</p>
           </Card>
           <Card className="text-center border-brand-300">
             <span className="inline-block text-xs font-medium bg-brand-500 text-white px-3 py-1 rounded-full mb-4">Best Value</span>
@@ -91,34 +94,36 @@ export default function ClassesPage() {
         </div>
       </Section>
 
-      {/* Schedule Placeholder */}
+      {/* Schedule: none posted yet, so offer a notify signup */}
       <Section id="schedule">
         <SectionHeader
           eyebrow="Schedule"
           title="Upcoming Classes"
-          description="Class schedule coming soon. Join the newsletter to be notified when classes are posted."
+          description="No group classes are scheduled right now. Leave your email and Bryan will let you know when the next class is posted."
         />
         <p className="text-center text-brand-600 leading-relaxed mb-8 max-w-2xl mx-auto">
-          {siteConfig.location.short} {siteConfig.payment.note}
+          {siteConfig.location.groupClasses} {siteConfig.payment.note}
         </p>
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="bg-white rounded-2xl border border-brand-100/50 p-12">
-            <Calendar className="w-12 h-12 text-brand-300 mx-auto mb-4" />
-            <p className="text-brand-500 mb-4">Class schedule is being finalized</p>
-            <p className="text-sm text-brand-400 mb-6">
-              Sign up for the newsletter to be the first to know when classes are available.
-            </p>
-            <Button href="/contact" variant="outline">
-              Ask About Individual or Group TML
-            </Button>
+        <div id="notify" className="max-w-xl mx-auto bg-white rounded-2xl border border-brand-100/50 p-6 md:p-8 scroll-mt-24">
+          <div className="text-center mb-6">
+            <Calendar className="w-10 h-10 text-brand-500 mx-auto mb-3" aria-hidden="true" />
+            <h3 className="font-display text-xl text-brand-900">Get notified when classes open</h3>
           </div>
+          <InterestForm topic="Group TML class schedule" sourcePage="/classes" submitLabel="Notify Me About Classes" />
+          <p className="text-sm text-brand-600 text-center mt-6">
+            Prefer one-on-one?{' '}
+            <Link href="/contact" className="text-ocean-600 hover:text-ocean-700 underline underline-offset-2">
+              Ask about an individual TML lesson
+            </Link>
+            .
+          </p>
         </div>
       </Section>
 
       {/* Waiver Notice */}
       <Section variant="light">
         <div className="container-narrow text-center">
-          <p className="text-sm text-brand-400">
+          <p className="text-sm text-brand-600">
             <strong>Note:</strong> All class participants are required to complete a waiver
             form before their first class. A link to the waiver will be provided upon
             registration. Please consult your healthcare provider before beginning any new
