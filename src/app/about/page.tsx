@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Button, Section, SectionHeader, ImageCaption } from '@/components/ui'
 import { ReviewsSection } from '@/components/reviews/Reviews'
-import { ArrowRight, Award, Heart, Brain, Lightbulb } from 'lucide-react'
+import { ArrowRight, Award, Heart, Brain, Lightbulb, Users } from 'lucide-react'
 import { siteConfig } from '@/lib/config'
 import { pageMetadata } from '@/lib/metadata'
 
@@ -96,27 +96,35 @@ export default function AboutPage() {
           eyebrow="Credentials & Philosophy"
           title="What I Bring to This Work"
         />
+        <p className="max-w-3xl mx-auto -mt-4 mb-10 flex items-start justify-center gap-3 text-center text-brand-700">
+          <Heart className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>
+            <strong>Lived experience:</strong> nearly two decades navigating persistent Lyme disease and
+            bilateral Thoracic Outlet Syndrome. I know chronic pain from the inside.
+          </span>
+        </p>
+        {/* Cards mirror "Here's how the pieces fit together" below. */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
               icon: <Award className="w-6 h-6" />,
-              title: 'ABM® Certified',
-              description: 'Certified Anat Baniel Method® NeuroMovement® Practitioner. Trained in Functional Synthesis (hands-on) and Transformational Movement Lessons (group).',
+              title: 'Anat Baniel Method® NeuroMovement®',
+              description: 'Certified practitioner, trained directly under Anat Baniel. Hands-on Functional Synthesis lessons are the foundation of the work.',
             },
             {
-              icon: <Heart className="w-6 h-6" />,
-              title: 'Lived Experience',
-              description: 'Nearly two decades navigating persistent Lyme disease and bilateral Thoracic Outlet Syndrome. I know chronic pain from the inside.',
+              icon: <Users className="w-6 h-6" />,
+              title: 'Transformational Movement Lessons',
+              description: 'Individual and group lessons based on the work of Moshe Feldenkrais, plus voice-guided lessons you can do at home.',
             },
             {
               icon: <Brain className="w-6 h-6" />,
               title: 'Strengths-Based Coaching',
-              description: 'Using CliftonStrengths and Ellen Langer-inspired mindful reframing to help people align their natural strengths with their goals and movement.',
+              description: 'Using CliftonStrengths to help people align their natural strengths with their goals and movement.',
             },
             {
               icon: <Lightbulb className="w-6 h-6" />,
-              title: 'Business Advisory',
-              description: 'Background in business consulting and advisory, bringing practical strategy and real-world experience to coaching conversations.',
+              title: 'Mindful Reframing',
+              description: 'Inspired by the research of Harvard psychologist Ellen Langer: actively noticing what’s new, questioning the stories we tell about our limits, and staying open to possibility. It pairs naturally with NeuroMovement.',
             },
           ].map((cred) => (
             <div key={cred.title} className="bg-white rounded-2xl p-6 border border-brand-100/50">
@@ -159,14 +167,18 @@ export default function AboutPage() {
               everything you do. Voice-guided lessons let you continue at home.
             </p>
             <p>
-              <strong>Strengths-based coaching</strong> ensures that what you learn in movement
+              <strong>Strengths-Based Coaching</strong> ensures that what you learn in movement
               extends into your life. When you know what&apos;s naturally strong in you —
               and how to build on it — change isn&apos;t just possible, it&apos;s sustainable.
             </p>
             <p>
-              <strong>Mindful reframing</strong> (inspired by Dr. Ellen Langer&apos;s research)
-              ties it all together: the ability to shift from fixed assumptions to flexible
-              noticing, so both your body and your thinking regain options.
+              <strong>Mindful Reframing</strong> ties it all together. Inspired by the research of
+              Harvard psychologist Ellen Langer, mindful reframing means actively noticing
+              what&apos;s new, questioning the stories we tell about our limits, and staying open
+              to possibility. It pairs naturally with NeuroMovement: when you stop assuming how
+              things have to be, your brain has room to find new options. (Dr. Langer isn&apos;t
+              affiliated with NeuroRefinement and doesn&apos;t endorse it; her research simply
+              shapes how I coach.)
             </p>
             <p>
               <Link href="/research">See the research behind the method</Link>
