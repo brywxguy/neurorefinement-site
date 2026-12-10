@@ -112,7 +112,7 @@ A NeuroMovement lesson is designed to make those habits visible to your brain an
 
 In a one-on-one [Functional Synthesis lesson](/functional-synthesis), you lie fully clothed on a low, padded table. I use gentle touch and small, slow movements to help your nervous system notice how you're moving, and to suggest other possibilities. It's quiet, curious work. Movements are tiny and always inside your comfort zone. There's no stretching to the edge and no pushing through.
 
-In a group lesson, which the method calls Transformational Movement Lessons, you follow spoken instructions on a mat or in a chair. Again, movements are slow and small, with lots of pauses to notice what changed.
+In a group lesson, which the method calls Transformational Movement Lessons, you follow spoken instructions lying on the floor or sitting in a chair. A moving blanket or similar flat, slightly weighted blanket (yoga mats tend to be too grippy), or a carpeted floor is just fine. Again, movements are slow and small, with lots of pauses to notice what changed.
 
 People commonly describe feeling taller, lighter, more balanced or more "put together" afterward. Some notice they can turn their head further, breathe more fully, or stand up from a chair with less effort. Those are the kinds of changes a learning-based approach is designed to invite, because your brain has found an easier way to do something it was already doing.
 

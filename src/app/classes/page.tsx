@@ -60,7 +60,7 @@ export default function ClassesPage() {
             <h3 className="font-display text-lg text-brand-800 mb-4">What to bring</h3>
             <ul className="space-y-2 text-sm text-brand-600">
               <li>Comfortable, loose-fitting clothes</li>
-              <li>A yoga mat or blanket to lie on</li>
+              <li>A moving blanket or similar flat, slightly weighted blanket (yoga mats tend to be too grippy), or a carpeted floor is just fine</li>
               <li>A small towel for under your head</li>
               <li>Water bottle</li>
               <li>An open mind and sense of curiosity</li>
