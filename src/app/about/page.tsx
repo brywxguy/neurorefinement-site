@@ -1,14 +1,15 @@
 import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Button, Section, SectionHeader, FAQ } from '@/components/ui'
-import { ArrowRight, Award, Heart, Brain, Lightbulb } from 'lucide-react'
+import { Button, Section, SectionHeader, ImageCaption } from '@/components/ui'
+import { ReviewsSection } from '@/components/reviews/Reviews'
+import { ArrowRight, Award, Heart, Brain, Lightbulb, Users } from 'lucide-react'
 import { siteConfig } from '@/lib/config'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/about', {
   title: 'About Bryan Thunstrom',
-  description: 'Certified ABM NeuroMovement practitioner and strengths-based coach. Learn about Bryan\'s journey from chronic illness to helping others refine movement and renew life.',
+  description: 'Bryan Thunstrom is a certified Anat Baniel Method NeuroMovement practitioner in Carlsbad, CA. Learn about his journey from chronic illness to helping others refine movement and renew life.',
 })
 
 export default function AboutPage() {
@@ -95,27 +96,35 @@ export default function AboutPage() {
           eyebrow="Credentials & Philosophy"
           title="What I Bring to This Work"
         />
+        <p className="max-w-3xl mx-auto -mt-4 mb-10 flex items-start justify-center gap-3 text-center text-brand-700">
+          <Heart className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>
+            <strong>Lived experience:</strong> nearly two decades navigating persistent Lyme disease and
+            bilateral Thoracic Outlet Syndrome. I know chronic pain from the inside.
+          </span>
+        </p>
+        {/* Cards mirror "Here's how the pieces fit together" below. */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
               icon: <Award className="w-6 h-6" />,
-              title: 'ABM® Certified',
-              description: 'Certified Anat Baniel Method® NeuroMovement® Practitioner. Trained in Functional Synthesis (hands-on) and Transformational Movement Lessons (group).',
+              title: 'Anat Baniel Method® NeuroMovement®',
+              description: 'Certified practitioner, trained directly under Anat Baniel. Hands-on Functional Synthesis lessons are the foundation of the work.',
             },
             {
-              icon: <Heart className="w-6 h-6" />,
-              title: 'Lived Experience',
-              description: 'Nearly two decades navigating persistent Lyme disease and bilateral Thoracic Outlet Syndrome. I know chronic pain from the inside.',
+              icon: <Users className="w-6 h-6" />,
+              title: 'Transformational Movement Lessons',
+              description: 'Live lessons, one-on-one or in a group, based on the work of Moshe Feldenkrais, plus an on-demand library of audio lessons you can do at home.',
             },
             {
               icon: <Brain className="w-6 h-6" />,
               title: 'Strengths-Based Coaching',
-              description: 'Using CliftonStrengths and Ellen Langer-inspired mindful reframing to help people align their natural strengths with their goals and movement.',
+              description: 'Using CliftonStrengths to help people align their natural strengths with their goals and movement.',
             },
             {
               icon: <Lightbulb className="w-6 h-6" />,
-              title: 'Business Advisory',
-              description: 'Background in business consulting and advisory, bringing practical strategy and real-world experience to coaching conversations.',
+              title: 'Mindful Reframing',
+              description: 'Inspired by the research of Harvard psychologist Ellen Langer: actively noticing what’s new, questioning the stories we tell about our limits, and staying open to possibility. It pairs naturally with NeuroMovement.',
             },
           ].map((cred) => (
             <div key={cred.title} className="bg-white rounded-2xl p-6 border border-brand-100/50">
@@ -152,20 +161,24 @@ export default function AboutPage() {
               discover new options it didn&apos;t know it had.
             </p>
             <p>
-              <strong>Feldenkrais-inspired Awareness Through Movement</strong> principles guide
-              our Transformational Movement Lessons (TML), individual and group — helping you
+              <strong>Transformational Movement Lessons (TML)</strong>, individual and group, are
+              based on the work of Moshe Feldenkrais — helping you
               reduce unnecessary effort, expand your movement vocabulary, and find more ease in
-              everything you do. Voice-guided lessons let you continue at home.
+              everything you do. The On-Demand TML Library of audio lessons lets you continue at home.
             </p>
             <p>
-              <strong>Strengths-based coaching</strong> ensures that what you learn in movement
+              <strong>Strengths-Based Coaching</strong> ensures that what you learn in movement
               extends into your life. When you know what&apos;s naturally strong in you —
               and how to build on it — change isn&apos;t just possible, it&apos;s sustainable.
             </p>
             <p>
-              <strong>Mindful reframing</strong> (inspired by Dr. Ellen Langer&apos;s research)
-              ties it all together: the ability to shift from fixed assumptions to flexible
-              noticing, so both your body and your thinking regain options.
+              <strong>Mindful Reframing</strong> ties it all together. Inspired by the research of
+              Harvard psychologist Ellen Langer, mindful reframing means actively noticing
+              what&apos;s new, questioning the stories we tell about our limits, and staying open
+              to possibility. It pairs naturally with NeuroMovement: when you stop assuming how
+              things have to be, your brain has room to find new options. (Dr. Langer isn&apos;t
+              affiliated with NeuroRefinement and doesn&apos;t endorse it; her research simply
+              shapes how I coach.)
             </p>
             <p>
               <Link href="/research">See the research behind the method</Link>
@@ -204,9 +217,10 @@ export default function AboutPage() {
               </p>
               <p>
                 Anat&apos;s genius lies in translating cutting-edge neuroscience into practical,
-                gentle movement that the brain can actually use. Her work with children with
-                special needs and adults facing limitations has been featured in peer-reviewed
-                research and transformed thousands of lives worldwide.
+                gentle movement that the brain can actually use. Her work with children with special
+                needs and adults facing limitations has been discussed in peer-reviewed publications
+                (see the <Link href="/research">Research page</Link>) and has inspired
+                practitioners and families worldwide.
               </p>
               <p>
                 Training with Anat wasn&apos;t just education — it was transformation. It
@@ -223,11 +237,11 @@ export default function AboutPage() {
                 Certification &amp; Continuing Education
               </h3>
               <p>
-                After completing the rigorous ABM NeuroMovement&reg; practitioner training
-                program, I received my certification alongside fellow practitioners who
-                share a commitment to this brain-based approach. The training included
-                hundreds of hours of hands-on practice, anatomy study, and supervised
-                clinical work with both children and adults.
+                I completed the rigorous Anat Baniel Method Professional Training Program (540 hours)
+                on May 8, 2011, and received my certification alongside fellow practitioners
+                who share a commitment to this brain-based approach. The training included
+                hundreds of hours of hands-on practice, anatomy study, and supervised practice
+                sessions with both children and adults.
               </p>
               <p>
                 I continue to deepen my practice through ongoing education, mentorship,
@@ -238,7 +252,7 @@ export default function AboutPage() {
           <div>
             <div className="aspect-[16/9] rounded-3xl overflow-hidden shadow-lg">
               <Image
-                src="/images/abm-graduation-ceremony.png"
+                src="/images/abm-graduation-ceremony.jpg"
                 alt="Bryan Thunstrom at ABM NeuroMovement practitioner certification ceremony with Anat Baniel and Marcy Lindheimer"
                 width={900}
                 height={506}
@@ -247,7 +261,22 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+        <figure className="max-w-2xl mx-auto mt-12">
+          <Image
+            src="/images/abm-certificate.jpg"
+            alt="Anat Baniel Method certificate stating that Bryan Thunstrom successfully completed the Anat Baniel Method Professional Training Program (540 hours), May 8, 2011, signed by Anat Baniel, Educational Director"
+            width={1232}
+            height={980}
+            sizes="(min-width: 768px) 672px, 100vw"
+            className="w-full h-auto rounded-2xl shadow-lg"
+          />
+          <ImageCaption as="figcaption">
+            Anat Baniel Method Professional Training Program certificate, 540 hours, May 8, 2011.
+          </ImageCaption>
+        </figure>
       </Section>
+
+      <ReviewsSection title="In Clients' Words" />
 
       {/* CTA */}
       <Section variant="warm">

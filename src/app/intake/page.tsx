@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { Button, Section } from '@/components/ui'
-import { ArrowRight, ArrowLeft, CheckCircle, Shield, AlertTriangle } from 'lucide-react'
+import { ArrowRight, ArrowLeft, CheckCircle, Shield, Info } from 'lucide-react'
+import { CANCELLATION_POLICY, LEGAL_ENTITY } from '@/lib/legal'
 import { FormError, HoneypotField } from '@/components/forms/fields'
 import { HONEYPOT_FIELD } from '@/lib/inquiries'
 import { submitInquiry } from '@/lib/submit-inquiry'
@@ -213,7 +214,7 @@ export default function IntakeFormPage() {
             Your intake form has been submitted securely. Bryan will review your information
             before your first session.
           </p>
-          <p className="text-brand-400 text-sm mb-8">
+          <p className="text-brand-600 text-sm mb-8">
             If you haven&apos;t already, you can now book your session through our scheduling page.
           </p>
           <Button href="/functional-synthesis" variant="primary" size="lg">
@@ -232,11 +233,11 @@ export default function IntakeFormPage() {
           <h1 className="font-display text-3xl md:text-4xl text-brand-900 mb-2">
             New Client Intake Form
           </h1>
-          <p className="text-brand-400 mb-1 flex items-center gap-2">
+          <p className="text-brand-600 mb-1 flex items-center gap-2">
             <Shield className="w-4 h-4" />
             Confidential — Your information is stored securely and never shared.
           </p>
-          <p className="text-sm text-brand-300 mb-6">
+          <p className="text-sm text-brand-600 mb-6">
             Please complete all sections before your first session. Takes approximately 10 minutes.
           </p>
 
@@ -251,7 +252,7 @@ export default function IntakeFormPage() {
               />
             ))}
           </div>
-          <p className="text-xs text-brand-300">
+          <p className="text-xs text-brand-600">
             Step {currentIndex + 1} of {STEPS.length}: <span className="text-brand-500 font-medium">{STEPS[currentIndex].label}</span>
           </p>
         </div>
@@ -341,14 +342,14 @@ export default function IntakeFormPage() {
                     Pain / discomfort level (0 = none, 10 = worst imaginable)
                   </label>
                   <div className="flex items-center gap-4">
-                    <span className="text-sm text-brand-400">0</span>
+                    <span className="text-sm text-brand-600">0</span>
                     <input
                       type="range" min="0" max="10" step="1"
                       value={form.painLevel}
                       onChange={(e) => update('painLevel', parseInt(e.target.value))}
                       className="flex-1 accent-brand-500"
                     />
-                    <span className="text-sm text-brand-400">10</span>
+                    <span className="text-sm text-brand-600">10</span>
                     <span className="font-display text-2xl text-brand-700 w-8 text-center">{form.painLevel}</span>
                   </div>
                 </div>
@@ -438,12 +439,25 @@ export default function IntakeFormPage() {
               <>
                 <h2 className="font-display text-xl text-brand-900 mb-4">Consent &amp; Agreement</h2>
 
-                <div className="bg-gold-50 border border-gold-200 rounded-xl p-4 mb-6">
-                  <p className="text-gold-700 text-sm font-medium flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                    PLACEHOLDER — This consent language must be reviewed by a licensed attorney
-                    before use with clients.
+                <div className="bg-sand-50 rounded-xl p-5 mb-6 space-y-3 text-sm text-brand-600">
+                  <p className="flex items-start gap-2 text-brand-700 font-medium">
+                    <Info className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    {LEGAL_ENTITY}
                   </p>
+                  <p>
+                    NeuroRefinement provides educational wellness services, not medical treatment,
+                    diagnosis, or therapy, and is not a substitute for medical care. Please keep
+                    working with your healthcare providers and consult them about any medical
+                    questions.
+                  </p>
+                  <div>
+                    <p className="font-medium text-brand-700 mb-1">Cancellation policy</p>
+                    <ul className="list-disc pl-5 space-y-1">
+                      {CANCELLATION_POLICY.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
                 <div className="space-y-6">
@@ -497,11 +511,11 @@ export default function IntakeFormPage() {
                       />
                       <span className="text-sm text-brand-700">
                         I have read and acknowledge the{' '}
-                        <a href="/privacy" className="text-sage-500 underline">Privacy Policy</a>{' '}
-                        and{' '}
-                        <a href="/disclaimer" className="text-sage-500 underline">Disclaimer</a>.
-                        I understand that NeuroRefinement provides educational wellness services,
-                        not medical treatment.
+                        <a href="/privacy" className="text-sage-600 underline">Privacy Policy</a>,{' '}
+                        <a href="/disclaimer" className="text-sage-600 underline">Disclaimer</a>,{' '}
+                        <a href="/terms" className="text-sage-600 underline">Terms of Service</a>{' '}
+                        and the cancellation policy above. I understand that NeuroRefinement provides
+                        educational wellness services, not medical treatment.
                       </span>
                     </label>
                     <label className="flex items-start gap-3 cursor-pointer">

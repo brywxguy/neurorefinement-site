@@ -21,7 +21,7 @@ export type Article = {
 }
 
 export const ARTICLE_AUTHOR = 'Bryan Thunstrom'
-const PUBLISHED = '2026-12-10'
+const PUBLISHED = '2026-12-09'
 
 export const REFS = {
   hillier2015: {

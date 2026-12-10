@@ -6,13 +6,19 @@
 // Public cross streets only; the street address is shared after booking.
 const CROSS_STREETS = 'Tamarack & El Camino Real'
 
+// The site is served from www; the apex redirects there. Canonical URLs, the sitemap,
+// og:url and JSON-LD must all use the host that actually serves.
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.neurorefinement.com')
+  .replace('://neurorefinement.com', '://www.neurorefinement.com')
+  .replace(/\/+$/, '')
+
 export const siteConfig = {
   name: 'NeuroRefinement',
   owner: 'Bryan Thunstrom',
   tagline: 'Refine Movement. Revitalize Life.',
   description:
-    'Gentle, neuroplasticity-based movement learning and strengths-based coaching to help you reduce pain, improve function, and renew your life.',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://neurorefinement.com',
+    'Gentle one-on-one movement lessons in Carlsbad, CA, serving San Diego’s North County. Based on the work of Moshe Feldenkrais and the Anat Baniel Method NeuroMovement. Start with a free intro call.',
+  url: SITE_URL,
   location: {
     city: 'Carlsbad',
     state: 'CA',
@@ -22,6 +28,8 @@ export const siteConfig = {
     studio: 'Home studio in Carlsbad, CA 92008, near Tamarack and El Camino Real.',
     addressNote: 'Exact address provided after booking.',
     short: 'In person in Carlsbad; exact address after booking.',
+    // 1:1 lessons are in person only; intro calls and group classes run on Zoom.
+    heroLine: 'In person in Carlsbad, serving San Diego and North County; exact address after booking. Intro calls and group classes also on Zoom.',
     formats: 'Lessons are in person at the home studio. The Free Intro Call is on Zoom.',
     groupClasses: 'Group TML classes meet on Zoom or at locations announced in advance.',
     travel: 'Travel to clients is available at Bryan’s discretion for an additional fee.',
@@ -31,6 +39,7 @@ export const siteConfig = {
     formatsCompact: 'Intro calls on Zoom. Group TML classes on Zoom or announced locations.',
     travelCompact: 'Travel available for an added fee.',
     googleBusinessProfile: 'https://maps.app.goo.gl/cvy9Wac52uqBgxca8',
+    googleReviews: 'https://www.google.com/maps/place/NeuroRefinement/data=!4m2!3m1!1s0x4f5071a5df42d91b:0x603d6d2f7486ce5a',
   },
   hours: {
     days: 'Monday–Friday',
@@ -104,12 +113,7 @@ export const booking = {
   intensiveHref: '/contact?type=intensive#inquiry-form',
 }
 
-// ============================================================
-// TESTIMONIALS — the homepage section stays hidden while this list is empty.
-// Add real client quotes (with permission) to show it.
-// ============================================================
-
-export const testimonials: Array<{ quote: string; name: string; location?: string; service?: string }> = []
+// Testimonials live in src/lib/testimonials.ts.
 
 export const isCalConfigured = booking.calUsername !== CAL_USERNAME_PLACEHOLDER && booking.calUsername.trim() !== ''
 
@@ -185,6 +189,27 @@ export const pricing = {
   },
 } as const
 
+// Scheduled group class series shown on /classes. Never put Zoom join links or passcodes here:
+// Bryan sends them privately to registrants.
+export const classSeries = [
+  {
+    id: 'seated-ease-2027-01',
+    title: 'Seated Ease',
+    subtitle: '6-week NeuroMovement® series, live on Zoom',
+    format: 'Live on Zoom',
+    day: 'Tuesdays',
+    time: '10:00–11:00 AM Pacific (1:00–2:00 PM Eastern)',
+    dates: ['Jan 19', 'Jan 26', 'Feb 2', 'Feb 9', 'Feb 16', 'Feb 23'],
+    year: 2027,
+    sessions: 6,
+    price: 150,
+    priceNote: 'for all 6 sessions',
+    enrollmentNote: 'No minimum enrollment.',
+    description:
+      'Gentle movement lessons done sitting in a chair, based on the work of Moshe Feldenkrais. Small, slow movements and simple attention to how you move, at your own pace. Suitable for most people; all you need is a chair and a Zoom connection.',
+  },
+] as const
+
 const { intensive } = pricing.abm
 export const intensiveSummary = `${intensive.lessons} Functional Synthesis lessons (${intensive.schedule}), plus ${intensive.homeworkMonths} month of access to all TML audio lessons as homework.`
 
@@ -197,8 +222,21 @@ export const freeLesson = {
   audioUrl: process.env.NEXT_PUBLIC_FREE_LESSON_AUDIO_URL || '',
 }
 
+// The three core offerings; titles and subtitles are shared by the homepage, /work-with-me and nav.
+export const offerings = {
+  functionalSynthesis: { title: 'Functional Synthesis', subtitle: 'Hands-on 1:1 lesson, in person in Carlsbad' },
+  liveTml: {
+    title: 'Live TML Lessons',
+    subtitle: 'Live Transformational Movement Lessons, one-on-one or in a group, in person or on Zoom',
+  },
+  onDemandTml: {
+    title: 'On-Demand TML Library',
+    subtitle: 'Recorded audio Transformational Movement Lessons to do anytime at home',
+  },
+} as const
+
 export const otherLessonsNote =
-  'Bryan also offers individual or group TML (Transformational Movement Lessons) and voice-guided lessons.'
+  'Bryan also offers live TML (Transformational Movement Lessons), one-on-one or in a group, in person or on Zoom, plus an on-demand TML library of audio lessons you can do anytime at home.'
 
 // ============================================================
 // AUDIO LESSON THEMES
@@ -217,8 +255,8 @@ export const lessonThemes = [
   { slug: 'stress-sleep', label: 'Stress & Sleep', description: 'Calm your nervous system and improve sleep quality' },
   { slug: 'hands-wrists-arms', label: 'Hands, Wrists & Arms', description: 'Comfort for desk workers and anyone who uses their hands' },
   { slug: 'hips-knees-ankles', label: 'Hips, Knees & Ankles', description: 'Build resilience from the ground up' },
-  { slug: 'balance-fall-prevention', label: 'Balance & Fall Prevention', description: 'Confidence and stability at every age' },
-  { slug: 'tos-upper-extremity', label: 'TOS & Upper Extremity Pain', description: 'Gentle approaches for nerve pain and thoracic outlet challenges' },
+  { slug: 'balance-fall-prevention', label: 'Balance & Steadiness', description: 'Confidence and stability at every age' },
+  { slug: 'tos-upper-extremity', label: 'TOS & Upper Body Ease', description: 'Gentle approaches for nerve pain and thoracic outlet challenges' },
   { slug: 'travel-recovery', label: 'Travel Recovery', description: 'Reset after long flights and road trips' },
   { slug: 'morning-routines', label: 'Morning Wake-Up', description: 'Start your day with 5-10 minutes of ease' },
   { slug: 'evening-unwind', label: 'Evening Unwind', description: 'Release the day and prepare for rest' },
@@ -240,7 +278,7 @@ export const navigation = {
         { label: 'Work With Me', href: '/work-with-me', description: 'Overview of all 1:1 services' },
         { label: 'Functional Synthesis', href: '/functional-synthesis', description: 'One-on-one lessons at the Carlsbad studio' },
         { label: 'Coaching', href: '/coaching', description: 'Strengths-based life, career & business coaching' },
-        { label: 'TML Lessons', href: '/classes', description: 'Individual or group Transformational Movement Lessons' },
+        { label: 'Live TML Lessons', href: '/classes', description: 'One-on-one or group, in person or on Zoom' },
         { label: 'Bundles & Packs', href: '/bundles', description: 'Lesson packs & intensives' },
         { label: 'Children with Special Needs', href: '/children', description: 'Brain-based movement for kids' },
       ],
@@ -249,8 +287,8 @@ export const navigation = {
       label: 'Learn',
       children: [
         { label: 'Research', href: '/research', description: 'The science behind the method' },
-        { label: 'Audio Lessons', href: '/lessons', description: 'Voice-guided movement library' },
-        { label: 'Membership', href: '/membership', description: 'Ongoing access & community' },
+        { label: 'On-Demand TML Library', href: '/lessons', description: 'Audio lessons, starting with a free one' },
+        { label: 'Membership', href: '/membership', description: 'Coming soon — join the waitlist' },
         { label: 'FAQ', href: '/faq', description: 'Common questions answered' },
       ],
     },

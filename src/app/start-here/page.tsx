@@ -132,7 +132,7 @@ export default function StartHerePage() {
           {step === 'concerns' && (
             <div>
               <h2 className="font-display text-2xl text-brand-800 mb-6">
-                What brings you here? <span className="text-sm font-body text-brand-400">(Select all that apply)</span>
+                What brings you here? <span className="text-sm font-body text-brand-600">(Select all that apply)</span>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                 {QUIZ_CONCERNS.map((concern) => (
@@ -159,7 +159,7 @@ export default function StartHerePage() {
           {step === 'areas' && (
             <div>
               <h2 className="font-display text-2xl text-brand-800 mb-6">
-                Where do you feel it most? <span className="text-sm font-body text-brand-400">(Select all that apply)</span>
+                Where do you feel it most? <span className="text-sm font-body text-brand-600">(Select all that apply)</span>
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
                 {[
@@ -243,7 +243,7 @@ export default function StartHerePage() {
                     onChange={(e) => setForm({ ...form, stressLevel: Number(e.target.value) })}
                     className="w-full accent-brand-500"
                   />
-                  <div className="flex justify-between text-xs text-brand-400 mt-1">
+                  <div className="flex justify-between text-xs text-brand-600 mt-1">
                     <span>1 — Very low</span>
                     <span className="font-medium text-brand-600">{form.stressLevel}</span>
                     <span>10 — Very high</span>

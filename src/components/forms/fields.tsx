@@ -27,7 +27,7 @@ export function Field({
         {label} {required && <span className="text-gold-500" aria-hidden>*</span>}
       </label>
       {children}
-      {hint && !error && <p className="mt-1 text-xs text-brand-400">{hint}</p>}
+      {hint && !error && <p className="mt-1 text-xs text-brand-600">{hint}</p>}
       {error && (
         <p id={`${htmlFor}-error`} className="mt-1 text-sm text-red-600">
           {error}

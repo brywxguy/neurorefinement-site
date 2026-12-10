@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/children', {
   title: 'Children & Special Needs — ABM NeuroMovement for Kids',
-  description: 'Gentle, brain-based movement sessions for children with special needs. Supporting development in cerebral palsy, autism, developmental delays, and more. Carlsbad, CA.',
+  description: 'Gentle, playful Anat Baniel Method lessons for children with special needs, designed to help each child\'s brain discover new ways to move, learn and connect. Carlsbad, CA.',
 })
 
 export default function ChildrenPage() {
@@ -26,9 +26,9 @@ export default function ChildrenPage() {
             <p className="text-xl text-brand-600 leading-relaxed mb-4">
               Every child&apos;s brain is wired to learn. Sometimes the path to that
               learning just needs a gentler, more creative approach. The Anat Baniel
-              Method&reg; NeuroMovement&reg; works with your child&apos;s brain — not
-              against their limitations — to unlock new possibilities for movement,
-              connection, and development.
+              Method&reg; NeuroMovement&reg; is designed to work with your child&apos;s brain —
+              not against their limitations — opening new possibilities for movement,
+              connection, and learning at your child&apos;s own pace.
             </p>
             <p className="text-lg text-brand-500 leading-relaxed mb-8">
               These sessions are playful, gentle, and led entirely by what your child&apos;s
@@ -63,14 +63,14 @@ export default function ChildrenPage() {
         <SectionHeader
           eyebrow="Who We Help"
           title="Children Facing a Wide Range of Challenges"
-          description="The Anat Baniel Method has helped children with many different conditions discover new developmental breakthroughs. Every child's journey is unique."
+          description="Children with a wide range of needs come to the Anat Baniel Method, and parents often see them discover new movements, new skills, and new curiosity. Every child's journey is unique."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
               icon: <Brain className="w-6 h-6" />,
               title: 'Cerebral Palsy',
-              description: 'Helping the brain find new pathways around damaged areas, improving motor control, coordination, and functional independence.',
+              description: 'Gentle, playful lessons designed to help your child\'s brain discover new ways of moving, at their own pace. Parents often see more curiosity and engagement in movement.',
             },
             {
               icon: <Sparkles className="w-6 h-6" />,
@@ -80,7 +80,7 @@ export default function ChildrenPage() {
             {
               icon: <Heart className="w-6 h-6" />,
               title: 'Developmental Delays',
-              description: 'Whether your child is late to roll, sit, crawl, or walk — these sessions help the brain organize the building blocks of movement in the right sequence.',
+              description: 'Whether your child is late to roll, sit, crawl, or walk, lessons are designed to explore the building blocks of movement in their natural sequence, following your child\'s own rhythm and curiosity.',
             },
             {
               icon: <Brain className="w-6 h-6" />,
@@ -90,7 +90,7 @@ export default function ChildrenPage() {
             {
               icon: <Sparkles className="w-6 h-6" />,
               title: 'Brain Injury & Stroke',
-              description: 'After a brain injury, the brain needs new information — not repetitive drilling. Gentle variation helps the nervous system reorganize and recover.',
+              description: 'After a brain injury, the brain needs new information, not repetitive drilling. Gentle variation is designed to give your child\'s nervous system rich new information to learn from, at the pace they\'re ready for.',
             },
             {
               icon: <Heart className="w-6 h-6" />,
