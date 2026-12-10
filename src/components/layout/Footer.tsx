@@ -76,6 +76,7 @@ export function Footer() {
             <h3 className="font-display text-white text-lg mb-4">Resources</h3>
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/about" className="text-brand-300 hover:text-white transition-colors">About Bryan</Link></li>
+              <li><Link href="/blog" className="text-brand-300 hover:text-white transition-colors">Blog</Link></li>
               <li><Link href="/research" className="text-brand-300 hover:text-white transition-colors">Research & Evidence</Link></li>
               <li><Link href="/faq" className="text-brand-300 hover:text-white transition-colors">FAQ</Link></li>
               <li><Link href="/start-here" className="text-brand-300 hover:text-white transition-colors">Start Here</Link></li>

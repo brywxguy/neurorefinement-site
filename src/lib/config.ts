@@ -292,6 +292,7 @@ export const navigation = {
         { label: 'FAQ', href: '/faq', description: 'Common questions answered' },
       ],
     },
+    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ],
   cta: { label: 'Start Here', href: '/start-here' },
