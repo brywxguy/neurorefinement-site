@@ -8,11 +8,13 @@ import { BookingOptions } from '@/components/booking/BookingOptions'
 import { VisitDetails } from '@/components/booking/VisitDetails'
 import { pageMetadata } from '@/lib/metadata'
 import { faqItems } from '@/lib/faq'
+import { ReviewsSection } from '@/components/reviews/Reviews'
+import { FELDENKRAIS_MARKS_NOTICE } from '@/lib/legal'
 
 export const metadata: Metadata = pageMetadata('/functional-synthesis', {
   title: 'Functional Synthesis Lessons (1:1) | Anat Baniel Method NeuroMovement',
   description:
-    'Gentle, hands-on Functional Synthesis lessons (1:1) that help your brain learn new options. Improve function, reduce pain, and discover new movement possibilities.',
+    'Gentle, hands-on Functional Synthesis lessons (1:1) that help your brain learn new options. Improve function, move with more ease, and discover new movement possibilities. Carlsbad, CA.',
 })
 
 const studioLocation = (
@@ -50,6 +52,12 @@ export default function FunctionalSynthesisPage() {
               Not Sure? Start Here
             </Button>
           </div>
+          <p className="mt-4 text-sm text-brand-600">
+            {booking.events.freeCall.label}: {booking.events.freeCall.duration} min on {booking.events.freeCall.format}, no cost.
+            First visit: {pricing.abm.newClientLesson.label}, {pricing.abm.newClientLesson.duration} min, ${pricing.abm.newClientLesson.price}.
+            After that: {pricing.abm.session.label}, about {pricing.abm.session.duration} min, ${pricing.abm.session.price}.{' '}
+            <a href="#pricing" className="text-ocean-600 hover:text-ocean-700 underline underline-offset-2">All options</a>
+          </p>
         </div>
       </Section>
 
@@ -81,23 +89,43 @@ export default function FunctionalSynthesisPage() {
             <h3 className="font-display text-xl text-brand-800">Benefits people report</h3>
             <div className="space-y-4">
               {[
-                'Reduced pain and tension (especially chronic or unexplained)',
+                'Less pain and tension, even when it\'s long-standing',
                 'Better posture and easier breathing',
                 'Improved balance and coordination',
                 'Greater range of motion without forcing',
                 'Feeling "taller," lighter, or more connected',
-                'Better sleep and reduced stress',
+                'Better sleep and less stress',
               ].map((item, i) => (
                 <div key={i} className="flex gap-3">
                   <CheckCircle className="w-5 h-5 text-ocean-500 shrink-0 mt-0.5" />
                   <span className="text-brand-700">{item}</span>
                 </div>
               ))}
+              <p className="text-sm text-brand-600 italic">Individual experiences vary.</p>
             </div>
           </div>
         </div>
+        <div id="stroke-brain-injury" className="max-w-4xl mx-auto mt-10 rounded-2xl bg-sand-50 border border-brand-100/50 p-6 md:p-8 scroll-mt-24">
+          <h3 className="font-display text-xl text-brand-800 mb-2">Adults after a stroke or brain injury</h3>
+          <p className="text-brand-700 leading-relaxed">
+            After a stroke or brain injury, the brain needs new information, not repetitive drilling. Gentle, varied lessons are designed to give your nervous system rich new information to learn from, alongside the care you already receive.
+          </p>
+        </div>
+        <div className="max-w-3xl mx-auto mt-10 prose-nr">
+          <h3>Where Functional Synthesis comes from</h3>
+          <p>
+            Functional Synthesis grows out of the hands-on lessons Moshe Feldenkrais developed,
+            which he called Functional Integration&reg;. Anat Baniel, one of Feldenkrais&apos;s
+            closest students, built on that work to create the Anat Baniel Method&reg;
+            NeuroMovement&reg;, which is the training Bryan completed. If you&apos;ve been looking
+            for a Feldenkrais-style hands-on lesson, this is a close relative.
+          </p>
+          <p className="text-sm">{FELDENKRAIS_MARKS_NOTICE}</p>
+        </div>
         <figure className="max-w-2xl mx-auto mt-12">
           <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-lg">
+            {/* Kristi Drullard Kohn giving Bryan a lesson. TODO(Bryan): replace with a photo of
+                Bryan giving a lesson after the website photo shoot. */}
             <Image
               src="/images/hands-on-session-adult.jpg"
               alt="A practitioner guiding a gentle hands-on session with an adult lying fully clothed on a padded table"
@@ -111,6 +139,8 @@ export default function FunctionalSynthesisPage() {
           </ImageCaption>
         </figure>
       </Section>
+
+      <ReviewsSection variant="warm" />
 
       {/* Children & Special Needs */}
       <Section>
@@ -130,31 +160,17 @@ export default function FunctionalSynthesisPage() {
                 helping their nervous system discover new pathways for learning and movement.
               </p>
               <p>
-                Through gentle, playful touch and movement, children often achieve milestones
-                that traditional therapies alone haven&apos;t unlocked. The approach is
+                Through gentle, playful touch and movement, the method is designed to give your
+                child&apos;s brain rich new information, and parents often see new skills and
+                milestones emerge, alongside the care their child already receives. The approach is
                 non-invasive, pain-free, and works <em>with</em> your child&apos;s natural
                 curiosity and brain plasticity.
               </p>
-              <p className="font-medium text-brand-800">
-                Sessions can support children with:
+              <p>
+                Families come for many reasons. Some children have a diagnosis such as cerebral
+                palsy or autism, and some don&apos;t. We start by noticing what your child can do
+                and what they&apos;re curious about, and we build from there.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {[
-                  'Cerebral palsy',
-                  'Autism spectrum',
-                  'Developmental delays',
-                  'Genetic conditions',
-                  'Traumatic brain injury',
-                  'Seizure disorders',
-                  'Sensory processing challenges',
-                  'Undiagnosed movement difficulties',
-                ].map((condition) => (
-                  <div key={condition} className="flex gap-2 items-center">
-                    <CheckCircle className="w-4 h-4 text-ocean-500 shrink-0" />
-                    <span className="text-sm text-brand-600">{condition}</span>
-                  </div>
-                ))}
-              </div>
               <p className="text-sm text-brand-500 italic mt-4">
                 A parent or guardian must be present during all children&apos;s sessions.
                 NeuroRefinement is educational wellness, not medical treatment. Please
@@ -186,7 +202,7 @@ export default function FunctionalSynthesisPage() {
       </Section>
 
       {/* Pricing */}
-      <Section variant="warm">
+      <Section variant="warm" id="pricing">
         <SectionHeader
           eyebrow="Pricing"
           title="Session Options"

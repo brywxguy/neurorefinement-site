@@ -212,7 +212,7 @@ export default async function AdminInquiriesPage({ searchParams }: { searchParam
                       {FORM_TYPE_LABELS[inq.form_type] ?? inq.form_type}
                     </span>
                   </div>
-                  <p className="text-sm text-brand-400 mb-3">{formatWhen(inq.created_at)}</p>
+                  <p className="text-sm text-brand-600 mb-3">{formatWhen(inq.created_at)}</p>
                   <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm mb-4">
                     <a href={`mailto:${inq.email}`} className="inline-flex items-center gap-1.5 text-ocean-600 hover:text-ocean-700">
                       <Mail className="w-4 h-4" /> {inq.email}
@@ -228,7 +228,7 @@ export default async function AdminInquiriesPage({ searchParams }: { searchParam
                       .filter(([, v]) => v)
                       .map(([label, value]) => (
                         <div key={label} className="contents">
-                          <dt className="text-brand-400">{label}</dt>
+                          <dt className="text-brand-600">{label}</dt>
                           <dd className="text-brand-800 whitespace-pre-wrap break-words">{value}</dd>
                         </div>
                       ))}
@@ -241,7 +241,7 @@ export default async function AdminInquiriesPage({ searchParams }: { searchParam
                       <dl className="mt-3 grid grid-cols-[160px_1fr] gap-x-3 gap-y-2">
                         {details.map(([k, v]) => (
                           <div key={k} className="contents">
-                            <dt className="text-brand-400">{humanizeKey(k)}</dt>
+                            <dt className="text-brand-600">{humanizeKey(k)}</dt>
                             <dd className="text-brand-800 whitespace-pre-wrap break-words">{formatValue(v)}</dd>
                           </div>
                         ))}

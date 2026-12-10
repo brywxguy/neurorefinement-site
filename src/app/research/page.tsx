@@ -33,9 +33,9 @@ const coreResearch = [
     authors: 'Naserizadeh S',
     year: 2023,
     title: 'Determining Effectiveness of Anat Baniel Neuro-Motor Intervention on Stereotyped Behavior and Social Interactions in Children with Autism Spectrum Disorder',
-    journal: 'Journal of Disability Studies',
+    journal: 'Middle Eastern Journal of Disability Studies, 13',
     url: 'https://jdisabilstud.org/browse.php?a_id=2567',
-    summary: 'Research demonstrating measurable improvements in stereotyped behavior and social interactions in children with ASD following ABM-based neuro-motor intervention.',
+    summary: 'A 2023 quasi-experimental study (30 children aged 4–10, Iran, with a control group) that found significantly lower stereotyped behavior and better social interaction scores in children with autism spectrum disorder after eight Anat Baniel Method sessions, compared with routine rehabilitation alone.',
   },
   {
     authors: 'Merzenich MM, Jenkins WM, Johnston P, Schreiner C, Miller SL, Tallal P',
@@ -58,7 +58,7 @@ const coreResearch = [
     year: 2015,
     title: 'Changes in neural resting state activity in primary and higher-order motor areas induced by a short sensorimotor intervention based on the Feldenkrais Method',
     journal: 'Frontiers in Human Neuroscience, 9',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/26029085/',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/25972804/',
     summary: 'Brain imaging study using fMRI showing measurable neural changes in motor areas after Feldenkrais Functional Integration sessions — direct evidence that these gentle, awareness-based methods change the brain.',
   },
   {
@@ -66,7 +66,7 @@ const coreResearch = [
     year: 2017,
     title: 'Feldenkrais Movement Lessons Improve Older Adults\' Awareness, Comfort, and Function',
     journal: 'Gerontology & Geriatric Medicine, Volume 3',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/28840153/',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/28840179/',
     summary: 'Study showing that Awareness Through Movement lessons improve self-awareness, physical comfort, and daily function in older adults — directly relevant to NeuroRefinement\'s work with aging and fall prevention.',
   },
 ]
@@ -83,7 +83,7 @@ const books = [
     author: 'Baniel A',
     year: 2009,
     title: 'Move Into Life: The Nine Essentials for Lifelong Vitality',
-    note: 'The foundational book on applying the Nine Essentials for adults seeking vitality, pain relief, and peak performance.',
+    note: 'The foundational book on applying the Nine Essentials for adults seeking more vitality, ease, and peak performance at any age.',
     amazonUrl: 'https://www.amazon.com/dp/0307395294?tag=neurorefineme-20',
   },
   {
@@ -147,12 +147,6 @@ const additionalResources = [
     description: '79+ peer-reviewed articles on the Feldenkrais Method in the National Library of Medicine.',
     icon: Microscope,
   },
-  {
-    title: 'Cerebral Palsy Guidance: ABM & NeuroMovement',
-    url: 'https://cerebralpalsyguidance.com/cerebral-palsy/treatment/anat-baniel-method-and-neuromovement/',
-    description: 'Medically reviewed overview of how ABM NeuroMovement can benefit children with cerebral palsy.',
-    icon: Link2,
-  },
 ]
 
 /* ─────────────────── PAGE ─────────────────── */
@@ -191,9 +185,11 @@ export default function ResearchPage() {
               The Science Behind the Method
             </h1>
             <p className="text-xl text-brand-200 leading-relaxed mb-4">
-              NeuroRefinement is built on decades of peer-reviewed neuroplasticity research,
-              the clinical innovations of the Anat Baniel Method, and the foundational work of
-              Moshé Feldenkrais. This page collects the science that informs everything we do.
+              NeuroRefinement is built on what decades of peer-reviewed research have revealed
+              about how the brain learns and changes. That neuroplasticity research informs the
+              principles of our approach, alongside the innovations of the Anat Baniel Method and
+              the foundational work of Moshé Feldenkrais. This page collects the science that
+              informs everything we do.
             </p>
             <p className="text-brand-300 text-sm italic max-w-2xl">
               &ldquo;Scientists have defined the &lsquo;rules&rsquo; governing brain plasticity.
@@ -220,7 +216,7 @@ export default function ResearchPage() {
                   <Microscope className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs text-brand-400 mb-1">
+                  <p className="text-xs text-brand-600 mb-1">
                     {paper.authors} ({paper.year}) &mdash; <em>{paper.journal}</em>
                   </p>
                   <h3 className="font-display text-lg text-brand-800 mb-2 leading-snug">
@@ -241,7 +237,7 @@ export default function ResearchPage() {
                       </a>
                     )}
                     {paper.doi && (
-                      <span className="text-xs text-brand-300 font-mono">
+                      <span className="text-xs text-brand-600 font-mono">
                         DOI: {paper.doi}
                       </span>
                     )}
@@ -269,7 +265,7 @@ export default function ResearchPage() {
                   <h3 className="font-display text-base text-brand-800 leading-snug">
                     <em>{book.title}</em>
                   </h3>
-                  <p className="text-xs text-brand-400">{book.author} ({book.year})</p>
+                  <p className="text-xs text-brand-600">{book.author} ({book.year})</p>
                 </div>
               </div>
               <p className="text-sm text-brand-600 leading-relaxed mb-4">
@@ -314,7 +310,7 @@ export default function ResearchPage() {
                   </h3>
                   <p className="text-xs text-brand-500 leading-relaxed">{resource.description}</p>
                 </div>
-                <ExternalLink className="w-4 h-4 text-brand-300 shrink-0" />
+                <ExternalLink className="w-4 h-4 text-brand-500 shrink-0" />
               </a>
             )
           })}
@@ -335,7 +331,7 @@ export default function ResearchPage() {
             research on neuroplasticity, motor learning, and brain-based rehabilitation. This
             page will be updated as new studies are published.
           </p>
-          <p className="text-sm text-brand-400 mb-8">
+          <p className="text-sm text-brand-600 mb-8">
             Have a research paper or resource to suggest? I&apos;d love to hear about it.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -352,7 +348,7 @@ export default function ResearchPage() {
       {/* ── Disclaimer ── */}
       <Section variant="light">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-xs text-brand-400 leading-relaxed">
+          <p className="text-xs text-brand-600 leading-relaxed">
             <strong>Disclaimer:</strong> The research cited on this page is provided for educational
             purposes only. NeuroRefinement provides wellness education and movement-based learning,
             not medical diagnosis or treatment. The Anat Baniel Method and Feldenkrais Method are

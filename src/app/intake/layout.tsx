@@ -6,6 +6,8 @@ import { pageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = pageMetadata('/intake', {
   title: 'New Client Intake',
   description: 'New client intake form for NeuroRefinement lessons.',
+  // Shared with booked clients only; keep it out of search results.
+  robots: { index: false, follow: false },
 })
 
 export default function IntakeLayout({ children }: { children: ReactNode }) {

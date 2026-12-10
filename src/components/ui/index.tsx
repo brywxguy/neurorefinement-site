@@ -203,7 +203,7 @@ export function PriceTag({ price, period, originalPrice, size = 'md', className 
   return (
     <div className={cn('flex items-baseline gap-2', className)}>
       {originalPrice && (
-        <span className="text-brand-400 line-through text-lg">${originalPrice}</span>
+        <span className="text-brand-600 line-through text-lg">${originalPrice}</span>
       )}
       <span className={cn('font-display text-brand-900', sizes[size])}>
         ${price}
@@ -260,32 +260,6 @@ export function ImageCaption({ children, as: Tag = 'p', className }: { children:
 }
 
 // ============================================================
-// TESTIMONIAL CARD
-// ============================================================
-interface TestimonialProps {
-  quote: string
-  name: string
-  location?: string
-  service?: string
-}
-
-export function TestimonialCard({ quote, name, location, service }: TestimonialProps) {
-  return (
-    <Card className="relative">
-      <div className="absolute top-4 left-6 text-5xl font-display text-brand-200 leading-none">&ldquo;</div>
-      <blockquote className="relative z-10 pt-8">
-        <p className="text-brand-700 leading-relaxed italic mb-4">{quote}</p>
-        <footer className="text-sm">
-          <span className="font-medium text-brand-800">{name}</span>
-          {location && <span className="text-brand-500"> &mdash; {location}</span>}
-          {service && <span className="block text-brand-400 text-xs mt-1">{service}</span>}
-        </footer>
-      </blockquote>
-    </Card>
-  )
-}
-
-// ============================================================
 // FAQ ACCORDION
 // ============================================================
 interface FAQProps {
@@ -299,7 +273,7 @@ export function FAQ({ items }: FAQProps) {
         <details key={i} className="group bg-white rounded-xl border border-brand-100/50 overflow-hidden">
           <summary className="flex items-center justify-between cursor-pointer px-6 py-5 text-brand-800 font-medium hover:bg-brand-50 transition-colors list-none">
             {item.question}
-            <span className="ml-4 text-brand-400 group-open:rotate-45 transition-transform text-xl">+</span>
+            <span className="ml-4 text-brand-600 group-open:rotate-45 transition-transform text-xl">+</span>
           </summary>
           <div className="px-6 pb-5 text-brand-600 leading-relaxed">
             {item.answer}

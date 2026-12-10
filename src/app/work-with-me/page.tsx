@@ -2,13 +2,13 @@ import { Metadata } from 'next'
 import { ButtonLabel, Section, Card } from '@/components/ui'
 import { ArrowRight, Brain, Sparkles, Users, Play } from 'lucide-react'
 import Link from 'next/link'
-import { pricing } from '@/lib/config'
+import { offerings, pricing } from '@/lib/config'
 import { VisitStrip } from '@/components/booking/VisitStrip'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/work-with-me', {
-  title: 'Work With Me',
-  description: 'Overview of NeuroRefinement services — one-on-one Functional Synthesis lessons based on the Anat Baniel Method NeuroMovement, strengths-based coaching, individual or group TML lessons, and voice-guided lessons. Find the right fit for you.',
+  title: 'Work With Me — Lessons & Coaching in Carlsbad, CA',
+  description: 'One-on-one Functional Synthesis lessons based on the Anat Baniel Method NeuroMovement, live and on-demand TML lessons, coaching and a free audio lesson. Carlsbad, CA.',
 })
 
 export default function WorkWithMePage() {
@@ -44,11 +44,15 @@ export default function WorkWithMePage() {
                 </div>
                 <span className="text-sm font-medium text-brand-500 uppercase tracking-wider">1:1 Lessons</span>
               </div>
-              <h2 id="fs-title" className="font-display text-2xl text-brand-900 mb-3 group-hover:text-brand-600 transition-colors">Functional Synthesis</h2>
+              <h2 id="fs-title" className="font-display text-2xl text-brand-900 mb-1 group-hover:text-brand-600 transition-colors">{offerings.functionalSynthesis.title}</h2>
+              <p className="text-sm text-brand-500 mb-3">{offerings.functionalSynthesis.subtitle}</p>
               <p className="text-brand-600 leading-relaxed mb-4">
                 Gentle, hands-on sessions that work with your brain&apos;s neuroplasticity. The most
                 direct path to discovering new movement options for easier movement, better balance
-                and coordination, and less pain and discomfort.
+                and coordination, and greater comfort. Many people also report less pain and discomfort.
+              </p>
+              <p className="text-brand-600 leading-relaxed mb-4">
+                After a stroke or brain injury, the brain needs new information, not repetitive drilling. Gentle, varied lessons are designed to give your nervous system rich new information to learn from, alongside the care you already receive.
               </p>
               <p className="text-sm text-brand-500">
                 {pricing.abm.newClientLesson.shortLabel}: {pricing.abm.newClientLesson.duration} min, ${pricing.abm.newClientLesson.price} &middot;{' '}
@@ -94,9 +98,10 @@ export default function WorkWithMePage() {
                 <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center">
                   <Users className="w-5 h-5" />
                 </div>
-                <span className="text-sm font-medium text-brand-500 uppercase tracking-wider">Individual or Group</span>
+                <span className="text-sm font-medium text-brand-500 uppercase tracking-wider">Live</span>
               </div>
-              <h2 id="tml-title" className="font-display text-2xl text-brand-900 mb-3 group-hover:text-brand-600 transition-colors">Transformational Movement Lessons</h2>
+              <h2 id="tml-title" className="font-display text-2xl text-brand-900 mb-1 group-hover:text-brand-600 transition-colors">{offerings.liveTml.title}</h2>
+              <p className="text-sm text-brand-500 mb-3">{offerings.liveTml.subtitle}</p>
               <p className="text-brand-600 leading-relaxed mb-4">
                 Guided movement explorations, one-on-one or in a small group. Increase awareness,
                 reduce effort, and find new options — all in a supportive environment.
@@ -107,7 +112,7 @@ export default function WorkWithMePage() {
             </div>
             <div className="text-center md:text-right">
               <ButtonLabel id="tml-cta">
-                See Schedule <ArrowRight className="ml-2 w-4 h-4" />
+                Learn More <ArrowRight className="ml-2 w-4 h-4" />
               </ButtonLabel>
             </div>
           </Card>
@@ -121,13 +126,14 @@ export default function WorkWithMePage() {
                 </div>
                 <span className="text-sm font-medium text-brand-500 uppercase tracking-wider">On Demand</span>
               </div>
-              <h2 id="lessons-title" className="font-display text-2xl text-brand-900 mb-3 group-hover:text-brand-600 transition-colors">Audio Lesson Library</h2>
+              <h2 id="lessons-title" className="font-display text-2xl text-brand-900 mb-1 group-hover:text-brand-600 transition-colors">{offerings.onDemandTml.title}</h2>
+              <p className="text-sm text-brand-500 mb-3">{offerings.onDemandTml.subtitle}</p>
               <p className="text-brand-600 leading-relaxed mb-4">
-                Voice-guided movement lessons organized by theme. Your anytime companion
-                for backs, posture, surfing, stress, TOS, and 15+ more themes.
+                Start with the Free Lesson, The Reset: a gentle guided audio lesson you can do at home,
+                free with your email. More themed lessons are in production.
               </p>
               <p className="text-sm text-brand-500">
-                From ${pricing.lessons.single.price}/lesson &middot; Bundles &amp; membership available
+                Free lesson available now &middot; Membership coming soon
               </p>
             </div>
             <div className="text-center md:text-right">

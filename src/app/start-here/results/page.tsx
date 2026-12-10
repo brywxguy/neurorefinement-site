@@ -50,10 +50,10 @@ const OPTIONS: Record<OptionCard['key'], OptionCard> = {
   audio: {
     key: 'audio',
     icon: <Play className="w-5 h-5" />,
-    title: 'Audio Lesson Library',
-    text: `Voice-guided movement lessons by theme, from $${pricing.lessons.single.price}. Learn at your own pace, at home.`,
-    href: '/lessons',
-    cta: 'Browse Lessons',
+    title: 'On-Demand TML Library',
+    text: 'More themed voice-guided lessons are in production. Leave your email to hear when they’re ready.',
+    href: '/lessons#notify',
+    cta: 'Get Notified',
   },
   free: {
     key: 'free',
@@ -76,7 +76,7 @@ function alsoAvailable(rec: QuizRecommendation): OptionCard[] {
 function Step({ n, title, meta, children, action }: { n: number; title: string; meta?: string; children: React.ReactNode; action: React.ReactNode }) {
   return (
     <li className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 sm:grid-cols-[auto_1fr_auto] sm:items-center">
-      <span className="font-display text-3xl text-brand-300 leading-none">{n}</span>
+      <span className="font-display text-3xl text-brand-400 leading-none">{n}</span>
       <div>
         <h3 className="font-display text-xl text-brand-800">{title}</h3>
         {meta && <p className="text-sm text-brand-500 mt-0.5">{meta}</p>}
@@ -212,7 +212,7 @@ export default function StartHereResultsPage({ searchParams }: { searchParams: S
                 <span className="inline-block text-sm font-medium text-brand-500 uppercase tracking-wider mb-3">Recommended</span>
                 <h2 className="font-display text-3xl text-brand-900 mb-3">Start Gently, at Home</h2>
                 <p className="text-brand-600 leading-relaxed">
-                  Get a feel for the approach with a free guided lesson, then explore the library — or talk with
+                  Get a feel for the approach with a free guided lesson, then hear when more lessons are ready — or talk with
                   Bryan about what would help most.
                 </p>
                 <ol className="mt-8 space-y-8">
@@ -226,7 +226,7 @@ export default function StartHereResultsPage({ searchParams }: { searchParams: S
                   <Step
                     n={2}
                     title={OPTIONS.audio.title}
-                    action={<Button href="/lessons" variant="outline">Browse Lessons</Button>}
+                    action={<Button href={OPTIONS.audio.href} variant="outline">{OPTIONS.audio.cta}</Button>}
                   >
                     {OPTIONS.audio.text}
                   </Step>

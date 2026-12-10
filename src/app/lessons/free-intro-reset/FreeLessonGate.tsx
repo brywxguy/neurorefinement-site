@@ -50,7 +50,7 @@ export function FreeLessonGate({ title, audioUrl }: { title: string; audioUrl: s
               Your browser can&apos;t play this recording.
             </audio>
             <p className="text-sm text-brand-500 mt-4">
-              Find a quiet, comfortable place to lie down, and listen at your own pace — pause any time.
+              Find a quiet, comfortable place to lie down: a moving blanket or similar flat, slightly weighted blanket (yoga mats tend to be too grippy), or a carpeted floor is just fine. Listen at your own pace — pause any time.
             </p>
           </>
         ) : (
