@@ -6,8 +6,8 @@ import { InterestForm } from '@/components/forms/InterestForm'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata('/lessons', {
-  title: 'Voice-Guided Movement Lessons — Free Lesson',
-  description: `Start with ${freeLesson.title}, a free voice-guided movement lesson from NeuroRefinement in Carlsbad, CA. More themed lessons are in production; join the list to hear when they’re ready.`,
+  title: 'On-Demand TML Library — Audio Movement Lessons, Start Free',
+  description: `Recorded audio Transformational Movement Lessons to do anytime at home. Start with ${freeLesson.title}, a free audio lesson from NeuroRefinement in Carlsbad, CA. More themed lessons are in production; join the list to hear when they’re ready.`,
 })
 
 // Only lessons whose pages exist belong here. Theme filters stay hidden until
@@ -30,14 +30,14 @@ export default function LessonsPage({ searchParams }: { searchParams: { theme?: 
       <Section className="pt-12 md:pt-16">
         <div className="max-w-3xl">
           <span className="inline-block text-sm font-medium text-brand-500 uppercase tracking-wider mb-3">
-            Voice-Guided Lessons
+            Audio lessons
           </span>
           <h1 className="font-display text-4xl md:text-5xl text-brand-900 mb-6">
-            Voice-Guided Movement Lessons
+            On-Demand TML Library
           </h1>
           <p className="text-xl text-brand-600 leading-relaxed mb-8">
-            Gentle, neuroplasticity-based movement explorations you can do at home. Start with
-            the free lesson, {freeLesson.title}. More themed lessons are in production.
+            Recorded audio Transformational Movement Lessons to do anytime at home. Start with
+            the free audio lesson, {freeLesson.title}. More themed lessons are in production.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href={freeLesson.href} variant="primary">

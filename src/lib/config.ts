@@ -222,8 +222,21 @@ export const freeLesson = {
   audioUrl: process.env.NEXT_PUBLIC_FREE_LESSON_AUDIO_URL || '',
 }
 
+// The three core offerings; titles and subtitles are shared by the homepage, /work-with-me and nav.
+export const offerings = {
+  functionalSynthesis: { title: 'Functional Synthesis', subtitle: 'Hands-on 1:1 lesson, in person in Carlsbad' },
+  liveTml: {
+    title: 'Live TML Lessons',
+    subtitle: 'Live Transformational Movement Lessons, one-on-one or in a group, in person or on Zoom',
+  },
+  onDemandTml: {
+    title: 'On-Demand TML Library',
+    subtitle: 'Recorded audio Transformational Movement Lessons to do anytime at home',
+  },
+} as const
+
 export const otherLessonsNote =
-  'Bryan also offers individual or group TML (Transformational Movement Lessons) and voice-guided lessons.'
+  'Bryan also offers live TML (Transformational Movement Lessons), one-on-one or in a group, in person or on Zoom, plus an on-demand TML library of audio lessons you can do anytime at home.'
 
 // ============================================================
 // AUDIO LESSON THEMES
@@ -265,7 +278,7 @@ export const navigation = {
         { label: 'Work With Me', href: '/work-with-me', description: 'Overview of all 1:1 services' },
         { label: 'Functional Synthesis', href: '/functional-synthesis', description: 'One-on-one lessons at the Carlsbad studio' },
         { label: 'Coaching', href: '/coaching', description: 'Strengths-based life, career & business coaching' },
-        { label: 'TML Lessons', href: '/classes', description: 'Individual or group Transformational Movement Lessons' },
+        { label: 'Live TML Lessons', href: '/classes', description: 'One-on-one or group, in person or on Zoom' },
         { label: 'Bundles & Packs', href: '/bundles', description: 'Lesson packs & intensives' },
         { label: 'Children with Special Needs', href: '/children', description: 'Brain-based movement for kids' },
       ],
@@ -274,7 +287,7 @@ export const navigation = {
       label: 'Learn',
       children: [
         { label: 'Research', href: '/research', description: 'The science behind the method' },
-        { label: 'Audio Lessons', href: '/lessons', description: 'Free lesson, more coming soon' },
+        { label: 'On-Demand TML Library', href: '/lessons', description: 'Audio lessons, starting with a free one' },
         { label: 'Membership', href: '/membership', description: 'Coming soon — join the waitlist' },
         { label: 'FAQ', href: '/faq', description: 'Common questions answered' },
       ],

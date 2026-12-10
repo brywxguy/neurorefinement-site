@@ -114,7 +114,7 @@ export default function AboutPage() {
             {
               icon: <Users className="w-6 h-6" />,
               title: 'Transformational Movement Lessons',
-              description: 'Individual and group lessons based on the work of Moshe Feldenkrais, plus voice-guided lessons you can do at home.',
+              description: 'Live lessons, one-on-one or in a group, based on the work of Moshe Feldenkrais, plus an on-demand library of audio lessons you can do at home.',
             },
             {
               icon: <Brain className="w-6 h-6" />,
@@ -164,7 +164,7 @@ export default function AboutPage() {
               <strong>Transformational Movement Lessons (TML)</strong>, individual and group, are
               based on the work of Moshe Feldenkrais — helping you
               reduce unnecessary effort, expand your movement vocabulary, and find more ease in
-              everything you do. Voice-guided lessons let you continue at home.
+              everything you do. The On-Demand TML Library of audio lessons lets you continue at home.
             </p>
             <p>
               <strong>Strengths-Based Coaching</strong> ensures that what you learn in movement

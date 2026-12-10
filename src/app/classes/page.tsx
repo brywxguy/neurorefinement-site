@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata'
 import { InterestForm } from '@/components/forms/InterestForm'
 
 export const metadata: Metadata = pageMetadata('/classes', {
-  title: 'TML — Transformational Movement Lessons (Individual or Group)',
+  title: 'Live TML Lessons — Transformational Movement Lessons, 1:1 or Group',
   description: 'Individual or group Transformational Movement Lessons from Carlsbad, CA, including Seated Ease, a 6-week live Zoom series starting January 19, 2027.',
 })
 
@@ -19,7 +19,7 @@ export default function ClassesPage() {
       <Section className="pt-12 md:pt-16">
         <div className="max-w-3xl">
           <span className="inline-block text-sm font-medium text-brand-500 uppercase tracking-wider mb-3">
-            Individual or Group
+            Live TML Lessons
           </span>
           <h1 className="font-display text-4xl md:text-5xl text-brand-900 mb-6">
             Transformational Movement Lessons
@@ -30,8 +30,8 @@ export default function ClassesPage() {
             — one-on-one or in a supportive small group.
           </p>
           <p className="text-lg text-brand-500 leading-relaxed mb-8">
-            Bryan offers individual TML lessons by request, group TML lessons, and voice-guided
-            lessons you can do at home.
+            Live TML lessons are offered one-on-one by request or in a group, in person or on
+            Zoom. For anytime practice, the On-Demand TML Library has recorded audio lessons.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             {classSeries.map((s) => (

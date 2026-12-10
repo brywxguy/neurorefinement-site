@@ -50,7 +50,7 @@ const OPTIONS: Record<OptionCard['key'], OptionCard> = {
   audio: {
     key: 'audio',
     icon: <Play className="w-5 h-5" />,
-    title: 'Voice-Guided Lessons',
+    title: 'On-Demand TML Library',
     text: 'More themed voice-guided lessons are in production. Leave your email to hear when they’re ready.',
     href: '/lessons#notify',
     cta: 'Get Notified',

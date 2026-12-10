@@ -64,8 +64,8 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/functional-synthesis" className="text-brand-300 hover:text-white transition-colors">Functional Synthesis</Link></li>
               <li><Link href="/coaching" className="text-brand-300 hover:text-white transition-colors">Coaching</Link></li>
-              <li><Link href="/classes" className="text-brand-300 hover:text-white transition-colors">TML Lessons</Link></li>
-              <li><Link href="/lessons" className="text-brand-300 hover:text-white transition-colors">Voice-Guided Lessons</Link></li>
+              <li><Link href="/classes" className="text-brand-300 hover:text-white transition-colors">Live TML Lessons</Link></li>
+              <li><Link href="/lessons" className="text-brand-300 hover:text-white transition-colors">On-Demand TML Library</Link></li>
               <li><Link href="/bundles" className="text-brand-300 hover:text-white transition-colors">Bundles &amp; Packs</Link></li>
               <li><Link href="/membership" className="text-brand-300 hover:text-white transition-colors">Membership</Link></li>
             </ul>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Button, Section, SectionHeader, Card } from '@/components/ui'
-import { siteConfig, pricing, booking, otherLessonsNote, freeLesson } from '@/lib/config'
+import { siteConfig, pricing, booking, otherLessonsNote, freeLesson, offerings } from '@/lib/config'
 import { VisitStrip } from '@/components/booking/VisitStrip'
 import { ReviewsSection } from '@/components/reviews/Reviews'
 import { ArrowRight, Play, Brain, Heart, Sparkles, Users, Waves, Target, Sun, Baby, Phone } from 'lucide-react'
@@ -225,30 +225,30 @@ export default function HomePage() {
         <SectionHeader
           eyebrow="Services"
           title="How We Work Together"
-          description="From precision 1:1 hands-on sessions to guided audio lessons — choose the format that fits your life."
+          description="From precision 1:1 hands-on sessions to live and on-demand TML lessons — choose the format that fits your life."
         />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {[
             {
               icon: <Brain className="w-6 h-6" />,
-              title: 'Functional Synthesis',
-              subtitle: pricing.abm.session.label,
+              title: offerings.functionalSynthesis.title,
+              subtitle: offerings.functionalSynthesis.subtitle,
               description: 'Gentle, precise movement lessons guided by touch. Your brain learns new patterns for better coordination, greater ease, and expanded possibilities. Many people also report less pain and tension.',
               price: `$${pricing.abm.session.price} · about ${pricing.abm.session.duration} min`,
               href: '/functional-synthesis',
             },
             {
               icon: <Users className="w-6 h-6" />,
-              title: 'TML Lessons',
-              subtitle: 'Individual or group Transformational Movement Lessons (ABM NeuroMovement)',
+              title: offerings.liveTml.title,
+              subtitle: offerings.liveTml.subtitle,
               description: 'Guided explorations that increase awareness, reduce effort, and open new movement options, one-on-one or in a small group.',
               price: `Group from $${pricing.classes.dropIn.price}`,
               href: '/classes',
             },
             {
               icon: <Play className="w-6 h-6" />,
-              title: 'Audio Lesson Library',
-              subtitle: 'Voice-guided movement lessons',
+              title: offerings.onDemandTml.title,
+              subtitle: offerings.onDemandTml.subtitle,
               description: `Start with the ${freeLesson.label}, ${freeLesson.title}: a gentle guided audio lesson you can do at home, free with your email. More themed lessons are in production.`,
               price: 'Free lesson available now',
               href: '/lessons',
