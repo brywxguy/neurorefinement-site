@@ -9,6 +9,7 @@ import { VisitDetails } from '@/components/booking/VisitDetails'
 import { pageMetadata } from '@/lib/metadata'
 import { faqItems } from '@/lib/faq'
 import { ReviewsSection } from '@/components/reviews/Reviews'
+import { FELDENKRAIS_MARKS_NOTICE } from '@/lib/legal'
 
 export const metadata: Metadata = pageMetadata('/functional-synthesis', {
   title: 'Functional Synthesis Lessons (1:1) | Anat Baniel Method NeuroMovement',
@@ -110,8 +111,21 @@ export default function FunctionalSynthesisPage() {
             After a stroke or brain injury, the brain needs new information, not repetitive drilling. Gentle, varied lessons are designed to give your nervous system rich new information to learn from, alongside the care you already receive.
           </p>
         </div>
+        <div className="max-w-3xl mx-auto mt-10 prose-nr">
+          <h3>Where Functional Synthesis comes from</h3>
+          <p>
+            Functional Synthesis grows out of the hands-on lessons Moshe Feldenkrais developed,
+            which he called Functional Integration&reg;. Anat Baniel, one of Feldenkrais&apos;s
+            closest students, built on that work to create the Anat Baniel Method&reg;
+            NeuroMovement&reg;, which is the training Bryan completed. If you&apos;ve been looking
+            for a Feldenkrais-style hands-on lesson, this is a close relative.
+          </p>
+          <p className="text-sm">{FELDENKRAIS_MARKS_NOTICE}</p>
+        </div>
         <figure className="max-w-2xl mx-auto mt-12">
           <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-lg">
+            {/* Kristi Drullard Kohn giving Bryan a lesson. TODO(Bryan): replace with a photo of
+                Bryan giving a lesson after the website photo shoot. */}
             <Image
               src="/images/hands-on-session-adult.jpg"
               alt="A practitioner guiding a gentle hands-on session with an adult lying fully clothed on a padded table"

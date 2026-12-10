@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { freeLesson, siteConfig } from '@/lib/config'
 import { localBusinessJsonLd } from '@/lib/structured-data'
-import { TRADEMARK_NOTICE } from '@/lib/legal'
+import { FELDENKRAIS_MARKS_NOTICE, TRADEMARK_NOTICE } from '@/lib/legal'
 import { GOOGLE_LEAVE_REVIEW_URL } from '@/lib/testimonials'
 import { Logo } from '@/components/ui/Logo'
 import { SocialLinks } from './SocialLinks'
@@ -117,7 +117,7 @@ export function Footer() {
           </div>
         </div>
         <p className="mt-6 text-xs text-brand-300 leading-relaxed text-center md:text-left">
-          {TRADEMARK_NOTICE} {siteConfig.name} provides educational wellness services, not medical treatment.
+          {TRADEMARK_NOTICE} {FELDENKRAIS_MARKS_NOTICE} {siteConfig.name} provides educational wellness services, not medical treatment.
         </p>
       </div>
 

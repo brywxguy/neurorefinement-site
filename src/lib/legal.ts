@@ -12,6 +12,9 @@ export const TRADEMARK_MARKS =
 
 export const TRADEMARK_NOTICE = `${siteConfig.owner} is a certified Anat Baniel Method® NeuroMovement® practitioner. ${TRADEMARK_MARKS} are trademarks of their respective owners. ${siteConfig.name} is independent and not endorsed by them.`
 
+export const FELDENKRAIS_MARKS_NOTICE =
+  'Feldenkrais®, Feldenkrais Method®, Functional Integration® and Awareness Through Movement® are service marks of the Feldenkrais Guild® of North America. NeuroRefinement is not affiliated with the Guild.'
+
 export const CANCELLATION_POLICY = [
   'Cancellations or reschedules made 24 or more hours before your session are free.',
   'Cancellations or reschedules made less than 24 hours before your session are charged 50% of the session fee.',

@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import { siteConfig } from '@/lib/config'
-import { TRADEMARK_NOTICE } from '@/lib/legal'
+import { FELDENKRAIS_MARKS_NOTICE, TRADEMARK_NOTICE } from '@/lib/legal'
 import { LegalPage } from '@/components/legal/LegalPage'
 import { pageMetadata } from '@/lib/metadata'
 
@@ -57,6 +57,7 @@ export default function DisclaimerPage() {
 
       <h2>Trademarks</h2>
       <p>{TRADEMARK_NOTICE}</p>
+      <p>{FELDENKRAIS_MARKS_NOTICE}</p>
       <p>
         References to Moshe Feldenkrais on this website are descriptive: NeuroRefinement&apos;s
         lessons are based on the work of Moshe Feldenkrais and the Anat Baniel Method®
