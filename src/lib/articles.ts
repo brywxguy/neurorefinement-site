@@ -184,7 +184,7 @@ Here is the simplest way I know to put it.
 
 ## Where I fit in
 
-I completed the Anat Baniel Method Professional Training Program (540 hours) in 2011, training directly under Anat Baniel. I'm a certified Anat Baniel Method® NeuroMovement® practitioner. I'm not a Feldenkrais practitioner and I don't offer Functional Integration® lessons; those are taught by Guild Certified Feldenkrais Practitioners.
+I completed the Anat Baniel Method Professional Training Program in 2011, training directly under Anat Baniel. I'm a certified Anat Baniel Method® NeuroMovement® practitioner. I'm not a Feldenkrais practitioner and I don't offer Functional Integration® lessons; those are taught by Guild Certified Feldenkrais Practitioners.
 
 What I offer is Functional Synthesis, one-on-one at my home studio in Carlsbad, plus Transformational Movement Lessons. If you've been looking for a Feldenkrais-style hands-on lesson, this is a close relative: gentle, slow, curious and deeply respectful of how your nervous system learns.
 
