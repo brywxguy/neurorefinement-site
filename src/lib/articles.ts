@@ -6,7 +6,7 @@
 // for a condition, never a replacement for medical care). Cite only verified sources.
 // ============================================================
 
-export type Reference = { text: string; url: string }
+export type Reference = { text: string; url?: string }
 
 export type Article = {
   slug: string
@@ -47,6 +47,20 @@ export const REFS = {
   merzenich1996: {
     text: 'Merzenich MM, Jenkins WM, Johnston P, Schreiner C, Miller SL, Tallal P. Temporal processing deficits of language-learning impaired children ameliorated by training. Science. 1996;271(5245):77–81. doi:10.1126/science.271.5245.77. PMID 8539603.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/8539603/',
+  },
+  langer1990: {
+    text: 'Langer EJ, Chanowitz B, Palmerino M, Jacobs S, Rhodes M, Thayer P. Nonsequential development and aging. In: Alexander CN, Langer EJ, eds. Higher Stages of Human Development: Perspectives on Adult Growth. New York: Oxford University Press; 1990:114–136. (Book chapter; not peer-reviewed.)',
+  },
+  langer2009: {
+    text: 'Langer EJ. Counterclockwise: Mindful Health and the Power of Possibility. New York: Ballantine Books; 2009.',
+  },
+  pagnini2019: {
+    text: 'Pagnini F, Cavalera C, Volpato E, et al. Ageing as a mindset: a study protocol to rejuvenate older adults with a counterclockwise psychological intervention. BMJ Open. 2019;9(7):e030411. doi:10.1136/bmjopen-2019-030411. PMID 31289097. (Study protocol.)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/31289097/',
+  },
+  nct03552042: {
+    text: 'ClinicalTrials.gov NCT03552042. Ageing as a Mindset: A Counterclockwise Experiment to Rejuvenate Older Adults. Status: completed; no results posted when checked (December 2026).',
+    url: 'https://clinicaltrials.gov/study/NCT03552042',
   },
   naserizadeh2023: {
     text: 'Naserizadeh S, Taghvaei D, Davoodi H. Determining the Effectiveness of Anat Baniel Neuro-Motor Intervention on Stereotyped Behavior and Social Interactions of Children with Autism Spectrum Disorder. Middle Eastern Journal of Disability Studies. 2023;13:156.',
@@ -283,6 +297,83 @@ You don't have to wait for a better age to start moving younger. Begin with the 
 
 Your brain is still learning. Let's give it something good to learn.`,
     references: [REFS.kleim2008, REFS.hillier2015, REFS.palmer2017],
+  },
+  {
+    slug: 'counterclockwise-ellen-langer-how-we-age',
+    title: 'Turning Back the Clock: What Ellen Langer’s Counterclockwise Study Says About How We Age',
+    description:
+      'In 1979, a small group of older men spent a week living as if it were 1959. The story has become famous. Here is what the study actually did, what it reported, its real limits, and what it suggests about attention, mindset and keeping the brain learning.',
+    category: 'Vitality',
+    date: PUBLISHED,
+    related: [
+      { label: 'Is Getting Old Really About Age?', href: '/blog/is-getting-old-really-about-age' },
+      { label: 'Mindful reframing and the NeuroRefinement approach', href: '/about' },
+      { label: 'Classes on Zoom', href: '/classes' },
+    ],
+    body: `Picture a quiet retreat in New England. The magazines on the coffee table are from 1959. The radio plays music from 1959. The television shows black-and-white programs from 1959. And a small group of men in their seventies and eighties have been asked to do something unusual for a week: not to remember 1959, but to live as if it were 1959 right now.
+
+That's the outline of what has become one of the most talked-about experiments in the psychology of aging: Harvard psychologist Ellen Langer's "counterclockwise" study. You may have heard it described as proof that we can think ourselves younger. The real story is more modest, and in some ways more interesting. Let's look at it honestly.
+
+## What the study actually did
+
+The study was run in 1979 (some accounts say 1981) by Langer and her colleagues. It was first described in detail in a 1990 book chapter, "Nonsequential Development and Aging," in a volume Langer co-edited, *Higher Stages of Human Development*. She later told the story for a general audience in her 2009 book, *Counterclockwise: Mindful Health and the Power of Possibility*.
+
+According to the chapter, there were 17 participants in total: nine men in the experimental group and eight in a comparison group. Both groups spent time at a retreat surrounded by reminders of 1959, and both discussed the events and culture of that time.
+
+The difference was the frame. The experimental group was asked to talk and write in the present tense, as if 1959 were the present. The comparison group reminisced about 1959 as the past, while knowing they were living twenty years later.
+
+Before and after the week, the researchers took a broad battery of measurements: strength, perception, cognition, hearing, vision, body measurements, gait and posture, among others.
+
+## What it reported
+
+The chapter reports that both groups improved on some measures, which isn't surprising for older adults spending an engaged, social week away from routine. It also reports that the experimental group showed more improvement than the comparison group on several measures, including finger flexibility, near vision in one eye, and a test of attention and processing speed called the digit symbol substitution test.
+
+In other words, the men who were asked to step mentally into a younger version of their lives seemed, on some measures, to move and function a little more like younger men by the end of the week.
+
+## What it didn't show
+
+This is where honesty matters, because the study is often described as far more than it was.
+
+- **It was a small pilot study.** Seventeen men, split into two small groups, is far too few to draw firm conclusions.
+- **It wasn't a large randomized trial,** and it was never published in a peer-reviewed journal. It appeared in a book chapter and later in books.
+- **The chapter reports few statistics.** It describes directions and some percentages, but not the full data you'd expect from a published trial.
+- **Langer herself was cautious.** In her 1989 book *Mindfulness*, she acknowledged that many of the changes might have happened if the men had simply gone on a vacation, and that the researchers couldn't be sure what to attribute them to.
+
+A larger, more formal replication has been planned. In 2019, researchers led by Francesco Pagnini, with Langer as a co-author, published a protocol for a counterclockwise-style study in older adults, and the trial was registered at ClinicalTrials.gov. When I checked in December 2026, the trial was listed as completed, but no results had been posted. Until results appear, the original remains an intriguing pilot, not established science.
+
+## So why does it still matter?
+
+Even with all those caveats, the counterclockwise story keeps resonating, and I think it's because it asks the right question. How much of what we call "old age" is fixed biology, and how much is shaped by expectations, habits and context?
+
+That question is at the heart of Langer's broader work on mindfulness. In her sense of the word, mindfulness isn't meditation. It's the simple act of actively noticing new things, questioning the stories we tell about our limits, and staying open to possibility. When we stop assuming "this is just how it is at my age," we may start to see options we'd stopped looking for.
+
+I find this idea genuinely useful in my own work, and I call that part of it mindful reframing. To be clear: Dr. Langer isn't affiliated with NeuroRefinement and doesn't endorse it. Her research simply shapes how I think and coach.
+
+## Where attention meets movement
+
+Here's the connection I see with NeuroMovement.
+
+Much of what we call "getting old" (stiffness, shuffling, a narrowing range, less confident balance) is partly the brain settling into fewer, more habitual movement options. I wrote about that in [Is Getting Old Really About Age?](/blog/is-getting-old-really-about-age). Our expectations quietly reinforce those habits. We move less because we expect to be stiff, and then we're stiff because we move less.
+
+The Anat Baniel Method® NeuroMovement® is designed to interrupt that loop through the body. Lessons use slow, small, varied movements and a lot of attention. Instead of telling yourself a new story, you give your brain new experiences, and new experiences are what it learns from. You notice that your ribs can soften as you turn. You discover a way of standing up that takes less effort. Each discovery is a small piece of evidence that your options aren't as fixed as you thought.
+
+Mindful reframing and NeuroMovement come at the same goal from two directions. One changes the frame you bring to your body; the other gives your body fresh information. Together, they're designed to keep the brain learning.
+
+## Bringing it into everyday life
+
+You don't need a 1959 retreat to try a little of this.
+
+- **Notice one new thing.** On your next walk, look for something you've never noticed on that route. Attention is a habit too.
+- **Catch the age story.** When you hear yourself say "I'm too old for that," get curious instead: what would make it easier to try?
+- **Explore, don't drill.** Take a simple movement, like turning to look behind you, and try it slowly in a few different ways.
+- **Make lessons a rhythm.** A regular movement lesson, weekly or even daily, is one of the simplest ways to keep giving your brain something new to learn.
+
+## A gentle invitation
+
+If this way of thinking about aging appeals to you, start with the [free audio lesson, The Reset](/lessons/free-intro-reset); it's free with your email. For a regular group practice, the Seated Ease series meets live on Zoom on Tuesday mornings, Pacific time, starting January 19, 2027; see [Classes](/classes). Or book a free 20-minute intro call on the [Functional Synthesis page](/functional-synthesis#booking) and we'll talk about what you'd like to get back to.
+
+The clock may only go one way. How we move through the years is far more open than we've been taught to believe.`,
+    references: [REFS.langer1990, REFS.langer2009, REFS.pagnini2019, REFS.nct03552042],
   },
   {
     slug: 'why-forcing-through-pain-often-backfires',

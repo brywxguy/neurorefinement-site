@@ -43,7 +43,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
     publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
-    ...(article.references?.length ? { citation: article.references.map((r) => r.url) } : {}),
+    ...(article.references?.length ? { citation: article.references.map((r) => r.url ?? r.text) } : {}),
   }
 
   return (
@@ -71,11 +71,16 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               <h2 className="font-display text-xl text-brand-900 mb-4">References</h2>
               <ol className="list-decimal pl-5 space-y-3 text-sm text-brand-700">
                 {article.references.map((r) => (
-                  <li key={r.url}>
-                    {r.text}{' '}
-                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-ocean-600 hover:text-ocean-700 underline underline-offset-2">
-                      View source
-                    </a>
+                  <li key={r.text}>
+                    {r.text}
+                    {r.url && (
+                      <>
+                        {' '}
+                        <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-ocean-600 hover:text-ocean-700 underline underline-offset-2">
+                          View source
+                        </a>
+                      </>
+                    )}
                   </li>
                 ))}
               </ol>
