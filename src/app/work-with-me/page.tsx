@@ -50,6 +50,9 @@ export default function WorkWithMePage() {
                 direct path to discovering new movement options for easier movement, better balance
                 and coordination, and greater comfort. Many people also report less pain and discomfort.
               </p>
+              <p className="text-brand-600 leading-relaxed mb-4">
+                After a stroke or brain injury, the brain needs new information, not repetitive drilling. Gentle, varied lessons are designed to give your nervous system rich new information to learn from, alongside the care you already receive.
+              </p>
               <p className="text-sm text-brand-500">
                 {pricing.abm.newClientLesson.shortLabel}: {pricing.abm.newClientLesson.duration} min, ${pricing.abm.newClientLesson.price} &middot;{' '}
                 {pricing.abm.session.shortLabel}: about {pricing.abm.session.duration} min, ${pricing.abm.session.price} &middot; In person

@@ -124,7 +124,7 @@ export default function HomePage() {
           title="Find Your Path to Ease"
           description="Whether you're an athlete refining performance, someone navigating chronic pain, or simply seeking more vitality — there's a place for you here."
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
               icon: <Waves className="w-7 h-7" />,
@@ -149,6 +149,12 @@ export default function HomePage() {
               title: 'Living with Chronic Pain',
               description: 'Thoracic Outlet Syndrome, nerve pain, or persistent aches? Discover a gentle, neuroplasticity-based way to move with more ease, instead of forcing through pain.',
               href: '/start-here',
+            },
+            {
+              icon: <Brain className="w-7 h-7" />,
+              title: 'After a Stroke or Brain Injury',
+              description: 'The brain needs new information, not repetitive drilling. Gentle, varied lessons are designed to give your nervous system rich new information to learn from, alongside the care you already receive.',
+              href: '/functional-synthesis#stroke-brain-injury',
             },
             {
               icon: <Baby className="w-7 h-7" />,

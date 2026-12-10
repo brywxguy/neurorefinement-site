@@ -104,6 +104,12 @@ export default function FunctionalSynthesisPage() {
             </div>
           </div>
         </div>
+        <div id="stroke-brain-injury" className="max-w-4xl mx-auto mt-10 rounded-2xl bg-sand-50 border border-brand-100/50 p-6 md:p-8 scroll-mt-24">
+          <h3 className="font-display text-xl text-brand-800 mb-2">Adults after a stroke or brain injury</h3>
+          <p className="text-brand-700 leading-relaxed">
+            After a stroke or brain injury, the brain needs new information, not repetitive drilling. Gentle, varied lessons are designed to give your nervous system rich new information to learn from, alongside the care you already receive.
+          </p>
+        </div>
         <figure className="max-w-2xl mx-auto mt-12">
           <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-lg">
             <Image
