@@ -81,24 +81,15 @@ export default function ClassesPage() {
         </div>
       </Section>
 
-      {/* Pricing — TODO(Bryan): keep or hide the 6-Week Series and Monthly Unlimited Pass until classes run? */}
+      {/* Pricing: drop-in only until classes run regularly. The 6-week series and monthly
+          pass stay in src/lib/config.ts and can be shown again here when they launch. */}
       <Section variant="warm">
         <SectionHeader eyebrow="Pricing" title="Class Options" description={siteConfig.location.groupClasses} />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+        <div className="max-w-sm mx-auto">
           <Card className="text-center">
             <h3 className="font-display text-lg text-brand-800 mb-2">{pricing.classes.dropIn.label}</h3>
             <PriceTag price={pricing.classes.dropIn.price} />
             <p className="text-xs text-brand-600 mt-3">No commitment required</p>
-          </Card>
-          <Card className="text-center border-brand-300">
-            <span className="inline-block text-xs font-medium bg-brand-500 text-white px-3 py-1 rounded-full mb-4">Best Value</span>
-            <h3 className="font-display text-lg text-brand-800 mb-2">{pricing.classes.series6.label}</h3>
-            <PriceTag price={pricing.classes.series6.price} />
-            <p className="text-xs text-brand-500 mt-2">${pricing.classes.series6.perSession}/class</p>
-          </Card>
-          <Card className="text-center">
-            <h3 className="font-display text-lg text-brand-800 mb-2">{pricing.classes.monthlyPass.label}</h3>
-            <PriceTag price={pricing.classes.monthlyPass.price} period="month" />
           </Card>
         </div>
       </Section>
