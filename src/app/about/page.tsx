@@ -237,10 +237,10 @@ export default function AboutPage() {
                 Certification &amp; Continuing Education
               </h3>
               <p>
-                I completed the rigorous Anat Baniel Method Professional Training Program (540 hours)
+                I completed the rigorous Anat Baniel Method Professional Training Program
                 on May 8, 2011, and received my certification alongside fellow practitioners
                 who share a commitment to this brain-based approach. The training included
-                hundreds of hours of hands-on practice, anatomy study, and supervised practice
+                hands-on practice, anatomy study, and supervised practice
                 sessions with both children and adults.
               </p>
               <p>
@@ -264,14 +264,14 @@ export default function AboutPage() {
         <figure className="max-w-2xl mx-auto mt-12">
           <Image
             src="/images/abm-certificate.jpg"
-            alt="Anat Baniel Method certificate stating that Bryan Thunstrom successfully completed the Anat Baniel Method Professional Training Program (540 hours), May 8, 2011, signed by Anat Baniel, Educational Director"
+            alt="Anat Baniel Method certificate stating that Bryan Thunstrom successfully completed the Anat Baniel Method Professional Training Program, May 8, 2011, signed by Anat Baniel, Educational Director"
             width={1232}
             height={980}
             sizes="(min-width: 768px) 672px, 100vw"
             className="w-full h-auto rounded-2xl shadow-lg"
           />
           <ImageCaption as="figcaption">
-            Anat Baniel Method Professional Training Program certificate, 540 hours, May 8, 2011.
+            Anat Baniel Method Professional Training Program certificate, May 8, 2011.
           </ImageCaption>
         </figure>
       </Section>

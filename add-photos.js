@@ -74,7 +74,7 @@ const trainingSection = `
                 After completing the rigorous ABM NeuroMovement&reg; practitioner training
                 program, I received my certification alongside fellow practitioners who
                 share a commitment to this brain-based approach. The training included
-                hundreds of hours of hands-on practice, anatomy study, and supervised
+                hands-on practice, anatomy study, and supervised
                 clinical work with both children and adults.
               </p>
               <p>
